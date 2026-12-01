@@ -204,10 +204,20 @@ export class Session {
    * dead worlds with the same name behind, and only a live one has YTCM and a
    * usable chrome.storage.
    */
-  async resolveContentContext(namePart = 'YouTube Category Manager') {
+  /**
+   * Find the extension's isolated world. Matching by the extension *name* broke
+   * when the extension was renamed, so probe every non-default world and prefer
+   * the one that looks like ours.
+   */
+  async resolveContentContext() {
     const worlds = [...this.contexts.values()]
-      .filter((c) => !c.auxData?.isDefault && c.name?.toLowerCase().includes(namePart.toLowerCase()))
-      .sort((a, b) => b.id - a.id);
+      .filter((c) => !c.auxData?.isDefault)
+      .sort((a, b) => {
+        const named = (c) => (c.name && /category manager/i.test(c.name) ? 1 : 0);
+        const byName = named(b) - named(a);
+        return byName !== 0 ? byName : b.id - a.id;
+      });
+
     for (const c of worlds) {
       const ok = await this
         .evaluate("typeof YTCM === 'object' && typeof chrome !== 'undefined' && !!chrome.storage", c.id)

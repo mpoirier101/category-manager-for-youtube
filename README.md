@@ -189,25 +189,18 @@ The **Backup** button in the toolbar popup downloads your categories as JSON.
 the unpacked extension. Each suite seeds the data it needs, so nothing depends on
 which videos YouTube shows that day.
 
+The feed-dependent suites need a **signed-in** Chrome profile: the harness opens
+its own scratch profile at `.ytcm-test/profile`, and you sign in there once.
+`profile/` is git-ignored, along with test screenshots, so nothing personal is
+ever committed.
+
 ```
 node .ytcm-test/launch.mjs      # starts the scratch browser + extension
 node .ytcm-test/run-all.mjs     # every suite, with a summary
 node .ytcm-test/run-all.mjs queue    # only suites whose name matches
 ```
 
-| suite | covers |
-| --- | --- |
-| `tag-flow-test` | tagging from a card, chip and watch-page button agree |
-| `popover-close-test` | the picker closes after a choice, reopening remembers it |
-| `id-upgrade-test` | a handle-tagged channel is re-keyed to its `UC�` id |
-| `dedupe-test` | one channel stored twice collapses into one |
-| `untag-sync-test` | an untag survives a stale record from the other machine |
-| `filters-test` | popup wiring, watched/members filters, section hiding |
-| `shorts-filter-test` | the Shorts shelf hides and comes back |
-| `header-test` | the category header keeps only Play all and Refresh |
-| `queue-test` | a finished video advances the queue in place |
-| `stop-test` | Stop clears the queue and returns to Subscriptions |
-| `narrow-test` | sidebar stays in the guide, panel stays on screen |
+Set `YTCM_CHROME` if Chrome is not in its default location.
 
 ## How it works
 
