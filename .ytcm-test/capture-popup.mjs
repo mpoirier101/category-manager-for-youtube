@@ -1,0 +1,15 @@
+import { writeFileSync } from 'node:fs';
+import { attachPage, sleep } from './lib.mjs';
+const page = await attachPage(() => true);
+await page.activate();
+await page.navigate('https://www.youtube.com/feed/subscriptions', { settle: 6000 });
+const ctx = (await page.resolveContentContext()) ?? page.contentContext();
+const id = await page.evaluate('chrome.runtime.id', ctx);
+await page.evaluate(`chrome.storage.local.remove('ytcm_filters_v1')`, ctx);
+await page.navigate(`chrome-extension://${id}/popup.html`, { settle: 2000 });
+await sleep(1500);
+await page.send('Emulation.setDeviceMetricsOverride', { width: 340, height: 400, deviceScaleFactor: 2, mobile: false });
+await sleep(800);
+writeFileSync('screens/popup.png', Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+console.log('popup screenshot refreshed');
+page.ws.close(); process.exit(0);

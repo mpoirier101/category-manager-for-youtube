@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --fg: #f1f1f1;
+        --muted: #aaaaaa;
+        --line: rgba(255, 255, 255, 0.12);
+        --accent: #3ea6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 288px;
+        margin: 0;
+        padding: 0;
+        background: #1f1f1f;
+        color: var(--fg);
+        font: 12px/1.45 "Roboto", "Segoe UI", Arial, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 500;
+      }
+      header .title { flex: 1 1 auto; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #5f6368; }
+      .dot[data-state="synced"] { background: #2ba640; }
+      .dot[data-state="syncing"] { background: var(--accent); }
+      .dot[data-state="unavailable"] { background: #f0a202; }
+      .dot[data-state="error"], .dot[data-state="stale"] { background: #ff4e6a; }
+      main { padding: 6px 0; }
+      .row {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+      .row:hover { background: rgba(255, 255, 255, 0.06); }
+      .row input { margin: 1px 0 0; accent-color: var(--accent); }
+      .row small { display: block; color: var(--muted); font-size: 11px; }
+      footer {
+        padding: 8px 12px 10px;
+        border-top: 1px solid var(--line);
+      }
+      .actions { display: flex; gap: 6px; }
+      button {
+        flex: 1 1 auto;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--fg);
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover { background: rgba(255, 255, 255, 0.16); }
+      #status { margin-top: 7px; color: var(--muted); font-size: 11px; min-height: 15px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="title">Category Manager</span>
+      <span class="dot" id="dot" data-state="idle" title="Sync state"></span>
+    </header>
+
+    <main>
+      <label class="row">
+        <input type="checkbox" id="f-watched" />
+        <span>Hide watched videos<small>More than 10% watched</small></span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="f-members" />
+        <span>Hide "Members only"<small>Videos that need a membership</small></span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="f-shorts" />
+        <span>Hide Shorts<small>Shelves and individual Shorts</small></span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="f-sections" />
+        <span>Hide "Latest" / "Most relevant"<small>Subscriptions feed sections</small></span>
+      </label>
+    </main>
+
+    <footer>
+      <div class="actions">
+        <button type="button" id="sync">Sync now</button>
+        <button type="button" id="backup">Backup</button>
+      </div>
+      <div id="status"></div>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

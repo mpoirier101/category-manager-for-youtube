@@ -1,0 +1,20 @@
+Stable extension key - cross-computer sync
+
+An unpacked extension takes its ID from its folder path, so Windows and Mint
+would otherwise be two different extensions and never share Chrome Sync data.
+The key below is in manifest.json; every install using it gets the same ID and
+therefore the same sync bucket.
+
+Extension ID for this key:  dppgelikeampmdimhaoennccoijkncio
+
+Verify on each computer: chrome://extensions > YouTube Category Manager > ID
+must read exactly the ID above. If it differs, that copy is missing the key (or
+has a different one) and will not sync.
+
+Then check the sidebar: a green dot in the Categories header means Chrome Sync
+is connected. Amber means Chrome Sync is off in that profile (Settings > You and
+Google > Sync), and only the JSON files will work.
+
+The key (already in manifest.json):
+
+"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr4YwnffuvG9H11T+tSp/G1/iv5pY6otUUOVO8yuq9mu2pfsi9DRWxsRV67E7wuylIqRSvftgKV7p/pup7zkvK7+OWFVUmWBtgNQQshRhub9MhQcYegcXuIQt80OFN/nb9DYcvSIwc7vdAkNd/9lnFy5zNd1haKNcoJ8h+E0qiggSBFIlI0zE08eAvqjPMZYw9SMn+BgtRMhAUHzT3AZiFwkp251uq4dsH2w4maMMUmY7ND1Ez3ESD3Yfvn556x+EtkUfJ7D+Be1LqvjAeVaF2GwiUT3qGbcigov2Is0m5Qba1c3ASkxg3mCl/pmadQVBB59spu7bBS9Ifyd1GkHy8wIDAQAB",

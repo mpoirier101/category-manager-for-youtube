@@ -1,0 +1,20 @@
+# Scratch browser profile used by the test harness - contains a real Chrome
+# profile (cookies, sign-ins) and must never be committed.
+.ytcm-test/profile/
+
+# Private test screenshots (your own subscriptions and channel names)
+.ytcm-test/screens/
+
+# Build artifacts and local data
+*.zip
+categories.json
+ytcm-backup-*.json
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+node_modules/

@@ -1,0 +1,796 @@
+/* ==========================================================================
+   LEFT SIDEBAR SECTION
+   ========================================================================== */
+#ytcm-sidebar-section {
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  padding: 12px 0;
+  margin-bottom: 8px;
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+.ytcm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 6px 16px;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ytcm-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ytcm-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+/* Sync state: quiet when healthy, visible when something is wrong. */
+.ytcm-sync-dot {
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #5f6368;
+  align-self: center;
+}
+
+.ytcm-sync-dot[data-state="synced"] {
+  background: #2ba640;
+}
+
+.ytcm-sync-dot[data-state="syncing"] {
+  background: #3ea6ff;
+}
+
+.ytcm-sync-dot[data-state="unavailable"] {
+  background: #f0a202;
+}
+
+.ytcm-sync-dot[data-state="error"] {
+  background: #ff4e6a;
+}
+
+.ytcm-icon-btn:hover {
+  background-color: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+.ytcm-new-form {
+  display: none;
+  padding: 4px 12px 8px 12px;
+  gap: 6px;
+}
+
+.ytcm-new-form.active {
+  display: flex;
+}
+
+.ytcm-new-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--yt-spec-base-background, #0f0f0f);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.2));
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.ytcm-new-input:focus {
+  border-color: var(--yt-spec-call-to-action, #3ea6ff);
+}
+
+.ytcm-save-btn {
+  background: var(--yt-spec-call-to-action, #3ea6ff);
+  color: #0f0f0f;
+  border: none;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ytcm-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+}
+
+.ytcm-cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font-size: 14px;
+  user-select: none;
+  transition: background-color 0.12s ease;
+}
+
+.ytcm-cat-item:hover {
+  background-color: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+.ytcm-cat-item.active {
+  background-color: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.15));
+  font-weight: 600;
+}
+
+.ytcm-cat-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.ytcm-cat-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ytcm-cat-count {
+  font-size: 12px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+.ytcm-del-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.ytcm-cat-item:hover .ytcm-del-btn {
+  display: inline-block;
+}
+
+.ytcm-del-btn:hover {
+  color: #ff4e45;
+  background: rgba(255, 78, 69, 0.15);
+}
+
+/* ==========================================================================
+   VIDEO CARD TAGGING BADGE
+   ========================================================================== */
+/* The chip sits beside the card's channel name, not over the thumbnail:
+   YouTube's inline hover preview covers the thumbnail within a few hundred
+   milliseconds, which would hide (and block) anything drawn on top of it. */
+.ytcm-tag-trigger {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.2));
+  border-radius: 11px;
+  background: transparent;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.ytcm-tag-trigger:hover {
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+.ytcm-tag-trigger.has-cats {
+  color: var(--yt-spec-themed-blue, #3ea6ff);
+  border-color: rgba(62, 166, 255, 0.5);
+  background: rgba(62, 166, 255, 0.12);
+}
+
+/* Watch Page Button */
+.ytcm-watch-btn.has-cats {
+  color: var(--yt-spec-themed-blue, #3ea6ff);
+  background: rgba(62, 166, 255, 0.14);
+}
+.ytcm-watch-btn {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border: none;
+  border-radius: 18px;
+  height: 36px;
+  padding: 0 14px;
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Channel page header: sits as one more action beside Subscribe. */
+.ytcm-channel-btn {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.ytcm-watch-btn:hover {
+  background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2));
+}
+
+/* ==========================================================================
+   CATEGORY SELECTION POPOVER
+   ========================================================================== */
+#ytcm-popover {
+  position: fixed;
+  /* Above the category view (999999), otherwise chips inside our own grid open
+     a popover underneath it and every click lands on the view. */
+  z-index: 1000000;
+  width: 230px;
+  background: var(--yt-spec-menu-background, #212121);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.15));
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  padding: 10px 0;
+  font-family: "Roboto", "Arial", sans-serif;
+  display: none;
+}
+
+#ytcm-popover.open {
+  display: block;
+}
+
+.ytcm-pop-title {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 14px 8px 14px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  margin-bottom: 6px;
+}
+
+.ytcm-pop-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.ytcm-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ytcm-pop-row:hover {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+.ytcm-pop-row input[type="checkbox"] {
+  accent-color: #3ea6ff;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.ytcm-pop-quick-add {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px 2px 12px;
+  border-top: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   MAIN PANEL FILTERED VIEW
+   ========================================================================== */
+#ytcm-main-view {
+  position: relative;
+  z-index: 999999;
+  pointer-events: auto !important;
+  background: var(--yt-spec-base-background, #0f0f0f);
+  min-height: calc(100vh - 56px);
+  padding: 24px;
+  margin: 0 auto;
+  /* YouTube's #page-manager is a flex row, so a plain block child shrinks to
+     its content instead of filling the space. Without these three the grid is
+     capped at two columns however wide the window is. No max-width either: on a
+     maximised 4K window the grid should use the whole window, like YouTube's
+     own browse pages. */
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1 1 auto;
+  /* Queried by the grid below: breakpoints must follow the panel's real width,
+     not the window's, because the guide can be expanded or collapsed. */
+  container-type: inline-size;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+#ytcm-main-view * {
+  pointer-events: auto !important;
+}
+
+.ytcm-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+}
+
+.ytcm-view-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ytcm-view-subtitle {
+  font-size: 13px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  margin-top: 4px;
+}
+
+.ytcm-back-btn {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border: none;
+  border-radius: 18px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ytcm-back-btn:hover {
+  background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2));
+}
+
+.ytcm-back-btn.ytcm-toggle-on {
+  background: rgba(62, 166, 255, 0.18);
+  color: #3ea6ff;
+}
+
+.ytcm-back-btn.ytcm-toggle-on:hover {
+  background: rgba(62, 166, 255, 0.28);
+}
+
+.ytcm-grid {
+  /* Four big thumbnails across, filling the window — the most YouTube's own
+     subscription grid shows on a 1080p or 4K screen. Narrower windows drop to
+     three and then two columns rather than shrinking the thumbnails. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 14px;
+}
+
+@container (max-width: 1240px) {
+  .ytcm-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 900px) {
+  .ytcm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ytcm-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ytcm-card-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #181818;
+  display: block;
+}
+
+.ytcm-card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ytcm-card-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* YouTube's resume line, drawn from the scraped watch progress. */
+.ytcm-card-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ytcm-card-progress > span {
+  display: block;
+  height: 100%;
+  background: #f00;
+}
+
+.ytcm-card-info {
+  padding-top: 10px;
+}
+
+.ytcm-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  text-decoration: none;
+}
+
+.ytcm-card-title:hover {
+  text-decoration: underline;
+}
+
+/* Avatar + "Channel · 31K views · 19h ago", YouTube's own card anatomy. */
+.ytcm-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.ytcm-card-avatar {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #272727;
+}
+
+.ytcm-card-avatar-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.ytcm-card-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+.ytcm-card-channel {
+  font-size: 12px;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  text-decoration: none;
+}
+
+.ytcm-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ytcm-card-name-row .ytcm-card-channel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chip inside our grid cards and YouTube's compact rows stays small. */
+.ytcm-card-chip {
+  height: 20px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.ytcm-card-channel:hover {
+  text-decoration: underline;
+}
+
+.ytcm-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   CATEGORY VIEW CONTROLS
+   ========================================================================== */
+.ytcm-view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ytcm-back-btn.ytcm-primary {
+  background: #3ea6ff;
+  color: #0f0f0f;
+  font-weight: 600;
+}
+
+.ytcm-back-btn.ytcm-primary:hover {
+  background: #65b8ff;
+}
+
+.ytcm-back-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ytcm-error-note {
+  margin: 0 0 16px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 180, 0, 0.1);
+  border: 1px solid rgba(255, 180, 0, 0.35);
+  color: #ffcf66;
+  font-size: 13px;
+}
+
+.ytcm-pop-empty {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+/* ==========================================================================
+   WATCH PAGE QUEUE PANEL (right column)
+   ========================================================================== */
+#ytcm-queue-panel {
+  margin: 0 0 16px 0;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.05));
+  overflow: hidden;
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+/* Fallback host: YouTube's right column can be hidden (another extension
+   collapsing the sidebar, a narrow or theatre layout). The queue then floats at
+   the top right rather than disappearing. */
+#ytcm-queue-float {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 340px;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  z-index: 2020;
+}
+
+.ytcm-qp-floating {
+  background: var(--yt-spec-base-background, #0f0f0f);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* When YouTube's own right column is unusable, the queue becomes a fixed-width
+   flex item inside YouTube's two-column container: the player keeps flex: 1 and
+   shrinks, the queue stays a fixed 320px column. */
+ytd-watch-flexy.ytcm-column-mode #columns {
+  display: flex !important;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+ytd-watch-flexy.ytcm-column-mode #primary {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+ytd-watch-flexy.ytcm-column-mode #secondary {
+  display: none !important;
+}
+
+.ytcm-qp-column {
+  flex: 0 0 320px;
+  max-width: 320px;
+  align-self: flex-start;
+  position: sticky;
+  top: 72px;
+}
+
+.ytcm-qp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.08));
+}
+
+.ytcm-qp-heading {
+  min-width: 0;
+}
+
+.ytcm-qp-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ytcm-qp-count {
+  font-size: 12px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  margin-top: 2px;
+}
+
+.ytcm-qp-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.ytcm-qp-btn {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.2));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ytcm-qp-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ytcm-qp-step {
+  padding: 4px 8px;
+  line-height: 1;
+  font-size: 13px;
+}
+
+.ytcm-qp-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ytcm-qp-btn:disabled:hover {
+  background: transparent;
+}
+
+.ytcm-qp-list {
+  max-height: 62vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.ytcm-qp-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ytcm-qp-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.ytcm-qp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ytcm-qp-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ytcm-qp-row.current {
+  background: rgba(62, 166, 255, 0.16);
+  box-shadow: inset 2px 0 0 #3ea6ff;
+}
+
+.ytcm-qp-index {
+  flex: none;
+  width: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+.ytcm-qp-row.current .ytcm-qp-index {
+  color: #3ea6ff;
+}
+
+.ytcm-qp-thumb {
+  flex: none;
+  width: 80px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #181818;
+}
+
+.ytcm-qp-meta {
+  min-width: 0;
+}
+
+.ytcm-qp-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ytcm-qp-sub {
+  font-size: 11px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
