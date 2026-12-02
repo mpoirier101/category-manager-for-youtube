@@ -71,7 +71,7 @@ hidden there too, using the red line YouTube draws.
 
 ### Filters (toolbar popup)
 
-Clicking the extension icon opens a small popup with three feed filters. They
+Clicking the extension icon opens a small popup with four feed filters. They
 apply everywhere YouTube renders video cards - the Subscriptions feed, Home,
 channel pages, search results - and to the category grids:
 
@@ -85,8 +85,8 @@ channel pages, search results - and to the category grids:
   Subscriptions feed entirely.
 
 Toggling one takes effect in the open tab immediately; no reload. The popup also
-shows the sync state with the Chrome account, a **Sync now** button, and a
-**Backup** button that downloads the categories as JSON.
+shows how many records are synced, a **Sync now** button, and a **Backup**
+button that downloads the categories as JSON.
 
 ### Backup
 
@@ -113,8 +113,8 @@ at `chrome://extensions`; if the two match, they share one sync bucket.
 Changing the key changes the ID, and a new ID starts with empty local storage,
 so after switching keys import your backup once.
 
-The backup panel shows the sync state and has a **Sync now** button, which pulls
-the other computer's changes immediately instead of waiting.
+The toolbar popup shows the sync state and has a **Sync now** button, which
+pulls the other computer's changes immediately instead of waiting.
 
 After updating the extension, a YouTube tab that was already open keeps the old
 copy of the extension running: every sync call then fails with "Extension context
@@ -135,11 +135,10 @@ shows the same categories.
   other computer (deletions are remembered for 30 days).
 - The dot in the Categories header shows the state: green synced, blue syncing,
   amber Chrome Sync unavailable, red on error. Hover it for details.
-- Under the dot the backup panel prints what actually decides the outcome:
-  `ID dppgelik� � you@gmail.com � 42 records � 6 KB`. Both computers must show
-  the **same ID** and the **same Chrome account**; "not signed into Chrome" means
-  Chrome Sync cannot upload, and a green dot alone does not prove otherwise -
-  `chrome.storage.sync` keeps working locally with sync switched off.
+- Both computers must show the **same extension ID** (chrome://extensions) and be
+  signed into the **same Chrome profile** with sync enabled. A green dot alone
+  does not prove otherwise - `chrome.storage.sync` keeps working locally with
+  sync switched off, so check that Chrome itself syncs.
 - Needs Chrome Sync enabled (Settings > You and Google > Sync), with
   **Extensions** included in the synced items. Chromium builds without Google's
   API keys have no sync; the dot stays amber and everything works locally.
@@ -180,9 +179,6 @@ Playback advances automatically when a video ends.
   transition, the queue pulls playback back to the queued video instead of
   dropping the queue.
 
-### Backup
-The **Backup** button in the toolbar popup downloads your categories as JSON.
-
 ## Tests
 
 `.ytcm-test` holds the harness: a small CDP driver that runs a real Chrome with
@@ -211,6 +207,7 @@ Set `YTCM_CHROME` if Chrome is not in its default location.
 | `sync.js` | Category/channel sync between computers through Chrome Sync |
 | `content.js` | Sidebar, card badges, category picker, category grid |
 | `player.js` | Right-column queue and automatic advance |
+| `popup.html`, `popup.js` | Toolbar popup: the four filters, sync status, backup |
 | `styles.css` | All styling, using YouTube's own theme variables |
 
 **Where the videos come from.** Each channel's videos tab
@@ -295,7 +292,7 @@ code, no ads.
   was stored twice, once tagged by handle and once keyed by its resolved id. From
   2.5.2 the two are merged on load (id first, then handle, then name), keeping the
   tag. Nothing to do: opening the page heals it.
-- **Which identity is stored for a channel?** The permanent `UC�` channel id,
+- **Which identity is stored for a channel?** The permanent `UC...` channel id,
   whenever it can be obtained. Tagging uses the `@handle` (or the name) only
   because that is all a feed card exposes; the id is resolved in the background
   right after tagging and the entry is re-keyed to it, so one channel is never
