@@ -36,9 +36,7 @@ WHAT IT DOES
 
 - Categories in the sidebar: create, rename, delete. A channel can belong to
   several categories, and the list is always A-Z.
-- Tag from anywhere: a + Tag chip beside the channel name on any video card, a
-  + Tag button beside Subscribe on a video page, and one beside Subscribe on
-  every channel page - including channels with no Home tab.
+- Tag from anywhere: a + Tag chip beside the channel name on any card, a + Tag button on a video page, and one beside Subscribe on every channel page - including channels with no Home tab.
 - Play all: a category becomes a queue in the watch page's right-hand column.
   Videos advance in place, without reloading the page, with previous - next -
   Stop controls and YouTube's own Shift+P / Shift+N shortcuts.
