@@ -12,7 +12,7 @@ Single source of truth for the dashboard. Everything here is copy-paste ready.
 | --- | --- |
 | Name | Category Manager for YouTube |
 | Short description | Group YouTube channels into categories, browse recent uploads, and play a category as a queue. Desktop Chrome. |
-| Category | Productivity |
+| Category | Functionality & UI (Make Chrome Yours) - the dashboard does not offer Productivity |
 | Language | English (United States) |
 | Publisher | Michel Poirier |
 | Homepage URL | https://github.com/mpoirier101/category-manager-for-youtube |
