@@ -67,6 +67,19 @@ NOT AFFILIATED
 This extension is not affiliated with, endorsed by, or sponsored by YouTube or
 Google.
 
+## Test instructions (Reviewer access tab)
+
+Max 500 characters. Current: 426.
+
+```
+No account or setup needed. Open https://www.youtube.com on desktop.
+1. Expand the left sidebar: a "Categories" section appears above Home.
+2. Click + to create a category.
+3. On a video card, click the "+ Tag" chip by the channel name and tick it.
+4. Click that category in the sidebar to list its uploads from the last 30 days.
+5. Press "Play all" for a queue on the watch page. The popup has the filters, Backup and Import.
+```
+
 ## Graphics
 
 | asset | file | notes |
