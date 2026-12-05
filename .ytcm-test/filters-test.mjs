@@ -42,7 +42,7 @@ const popup = await page.evaluate(`(() => {
 })()`);
 console.log('popup:', JSON.stringify(popup));
 check('the popup has four filters', popup.count === 4 && popup.ids.join(',') === 'f-watched,f-members,f-shorts,f-sections', popup);
-check('it offers sync and backup', popup.buttons.length === 2, popup.buttons);
+check('it offers sync, backup and import', ['Sync now', 'Backup', 'Import'].every((b) => popup.buttons.includes(b)), popup.buttons);
 check('it reports sync state', /records|signed/i.test(popup.status || ''), popup.status);
 
 // toggling a filter writes the stored object

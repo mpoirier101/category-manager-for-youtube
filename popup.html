@@ -101,7 +101,9 @@
       <div class="actions">
         <button type="button" id="sync">Sync now</button>
         <button type="button" id="backup">Backup</button>
+        <button type="button" id="import">Import</button>
       </div>
+      <input type="file" id="import-file" accept="application/json,.json" hidden />
       <div id="status"></div>
       <div class="links">
         <a href="https://github.com/mpoirier101/category-manager-for-youtube/issues"
@@ -112,6 +114,7 @@
       </div>
     </footer>
 
+    <script src="shared.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -95,7 +95,9 @@ button that downloads the categories as JSON.
 
 Sync is the normal way data moves between computers. The popup's **Backup**
 button downloads a self-describing JSON file with every category and channel
-assignment - a snapshot worth keeping on a NAS or anywhere else.
+assignment - a snapshot worth keeping on a NAS or anywhere else. **Import** reads
+one back and merges it in, which is how data moves onto an install with a
+different extension ID (a store install has one).
 
 The merge/replace import UI was removed once sync proved reliable; the merge
 helpers stay in the code as a safety net. If restoring from a file ever becomes
@@ -302,6 +304,10 @@ code, no ads.
   was stored twice, once tagged by handle and once keyed by its resolved id. From
   2.5.2 the two are merged on load (id first, then handle, then name), keeping the
   tag. Nothing to do: opening the page heals it.
+- **Do I keep my data if I install from the store?** The store assigns its own
+  extension ID, so the store build starts empty. Back up from the unpacked
+  install, install the store version, then **Import** the file - categories and
+  channels merge in and sync onward from the new identity.
 - **Which identity is stored for a channel?** The permanent `UC...` channel id,
   whenever it can be obtained. Tagging uses the `@handle` (or the name) only
   because that is all a feed card exposes; the id is resolved in the background

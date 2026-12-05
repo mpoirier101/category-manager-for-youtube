@@ -122,6 +122,34 @@ async function init() {
     }
   });
 
+  // Import exists for the one-time move to a store install, which gets its own
+  // extension ID and therefore its own storage.
+  const importFile = document.getElementById("import-file");
+  document.getElementById("import").addEventListener("click", () => importFile.click());
+
+  importFile.addEventListener("change", async () => {
+    const file = importFile.files && importFile.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      await YTCM.load();
+      const result = YTCM.mergeData(parsed);
+      await YTCM.persist();
+      await refreshSync();
+      say(
+        "Imported " +
+          result.addedCategories +
+          " new categories, " +
+          result.addedChannels +
+          " new channels."
+      );
+    } catch (error) {
+      say("Could not import: " + (error.message || error));
+    } finally {
+      importFile.value = "";
+    }
+  });
+
   refreshSync();
 }
 
