@@ -9,6 +9,9 @@ Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 
 ## Install
 
+**Desktop Chrome only** - this is a browser extension. It does not work in the
+YouTube mobile app, and mobile Chrome cannot install extensions at all.
+
 **From the Chrome Web Store** (unlisted while it is being tested): open the
 listing link and click *Add to Chrome*.
 
@@ -264,6 +267,13 @@ and lets the panel live in the sidebar you asked for.
 - Selectors track YouTube's current markup. A YouTube redesign can break the
   right-column panel or the card chip; the fix is normally a selector update
   in `content.js`.
+
+## Bugs and ideas
+
+Bugs, questions and feature requests:
+https://github.com/mpoirier101/category-manager-for-youtube/issues
+
+The same link is at the bottom of the toolbar popup.
 
 ## Privacy
 

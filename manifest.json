@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Category Manager for YouTube",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "description": "Group YouTube channels into categories, browse their recent uploads, and play a category as a queue - with filters for watched, members-only and Shorts.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr4YwnffuvG9H11T+tSp/G1/iv5pY6otUUOVO8yuq9mu2pfsi9DRWxsRV67E7wuylIqRSvftgKV7p/pup7zkvK7+OWFVUmWBtgNQQshRhub9MhQcYegcXuIQt80OFN/nb9DYcvSIwc7vdAkNd/9lnFy5zNd1haKNcoJ8h+E0qiggSBFIlI0zE08eAvqjPMZYw9SMn+BgtRMhAUHzT3AZiFwkp251uq4dsH2w4maMMUmY7ND1Ez3ESD3Yfvn556x+EtkUfJ7D+Be1LqvjAeVaF2GwiUT3qGbcigov2Is0m5Qba1c3ASkxg3mCl/pmadQVBB59spu7bBS9Ifyd1GkHy8wIDAQAB",
   "icons": {

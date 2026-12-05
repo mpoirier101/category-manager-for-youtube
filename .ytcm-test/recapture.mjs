@@ -1,0 +1,13 @@
+import { writeFileSync } from 'node:fs';
+import { attachPage, sleep } from './lib.mjs';
+const page = await attachPage(() => true);
+await page.activate();
+await page.send('Emulation.setDeviceMetricsOverride', { width: 1180, height: 700, deviceScaleFactor: 1, mobile: false });
+await page.navigate('file:///D:/Michel/DEV/yt-category-manager/.ytcm-test/screens/store/store-preview.html', { settle: 3000 });
+await sleep(2200);
+const height = await page.evaluate('Math.ceil(document.body.getBoundingClientRect().height)');
+await page.send('Emulation.setDeviceMetricsOverride', { width: 1180, height: Math.min(1700, height + 20), deviceScaleFactor: 1, mobile: false });
+await sleep(1200);
+writeFileSync('screens/store/preview-listing.png', Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+console.log('preview re-rendered at height', height);
+page.ws.close(); process.exit(0);
