@@ -5,7 +5,7 @@ Single source of truth for the dashboard. Everything here is copy-paste ready.
 **Last updated**: 2026-12-05
 **Visibility**: Unlisted
 **Store ID**: mpaoaicfpiebinjlekkmoanngpkioofa (assigned at upload; the unpacked install keeps dppgelikeampmdimhaoennccoijkncio)
-**Status**: Pending review (submitted 2026-12-05)
+**Status**: Published, unlisted (approved 2026-12-06)
 **Store URL**: (pending approval)
 
 ## Item
