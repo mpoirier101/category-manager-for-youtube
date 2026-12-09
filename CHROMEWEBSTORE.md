@@ -24,6 +24,12 @@ Single source of truth for the dashboard. Everything here is copy-paste ready.
 `manifest.description` is 100 characters (the limit is 132).
 The package deliberately contains **no `key`** — the store rejects it.
 
+## Publisher declarations
+
+- **Trader status**: non-trader. Re-saving the declaration (even though the radio already showed it) is what removed the postal address from the public listing � a declaration that has never been "committed" still publishes the address.
+- **Address**: not published while the account stays non-trader. If the item ever becomes commercial (paid, ads, a business), the declaration must change and the address becomes public again.
+- **Payments profile**: separate from the listing; keeps a verified address but never publishes it.
+
 ## Detailed description
 
 Group the channels you follow into categories, then open a category to see its
