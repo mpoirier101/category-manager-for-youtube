@@ -324,6 +324,9 @@ Built with the help of an AI coding assistant (DeepSeek Harness).
   delete **Secure Preferences**, start Chrome and load the folder once more. It
   then persists. Bookmarks, history and passwords are kept; a few protected
   preferences may reset.
+- **No + Tag chip on a collaboration video** - when a video lists two or more
+  source channels, a chip could only guess which one to tag, so none is shown.
+  Tag those channels from their channel page (the button beside Subscribe).
 - **No + Tag chip on a card** - that card has no channel link to sit next to
   (see *Known limits*). Tag the channel from its video page instead.
 - **A channel shows "could not load"** - its id could not be resolved, usually a
