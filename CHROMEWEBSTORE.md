@@ -68,6 +68,11 @@ https://github.com/mpoirier101/category-manager-for-youtube/issues
 
 The same link is at the bottom of the toolbar popup.
 
+ABOUT THIS BUILD
+
+Developed with the help of AI (DeepSeek Harness).
+Open source at https://github.com/mpoirier101/category-manager-for-youtube
+
 NOT AFFILIATED
 
 This extension is not affiliated with, endorsed by, or sponsored by YouTube or

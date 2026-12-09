@@ -283,6 +283,10 @@ See [PRIVACY.md](PRIVACY.md). Short version: no data leaves your browser except
 through Chrome's own sync, when you have it enabled. No analytics, no remote
 code, no ads.
 
+## Credits
+
+Built with the help of an AI coding assistant (DeepSeek Harness).
+
 ## License
 
 [MIT](LICENSE) (c) 2026 Michel Poirier.
