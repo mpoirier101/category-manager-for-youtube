@@ -133,6 +133,7 @@ moves categories, under the user's own account.
 
 | version | date | note |
 | --- | --- | --- |
+| 2.6.4 | 2026-12-09 | Layering: the category view no longer covers the notification dropdown or search suggestions; the queue is hidden in fullscreen. |
 | 2.6.3 | 2026-12-05 | Import button in the popup; manifest description trimmed to 100 chars; `key` removed for store upload. |
 | 2.6.2 | 2026-12-05 | Bug-report and source links in the popup; desktop-only note. |
 | 2.6.1 | 2026-12-05 | Repository and license set up; `identity` permissions dropped. |

@@ -39,13 +39,24 @@ await sleep(8000);
 await useWorld();
 await sleep(1500);
 
-const chip = await w(`(() => {
-  const chip = document.querySelector('.ytcm-tag-trigger');
-  if (!chip) return null;
-  const r = chip.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2,
-           handle: chip.dataset.ytcmHandle, name: chip.dataset.ytcmName };
-})()`);
+// The feed mixes cards whose channel link is a handle with cards that only
+// carry a /channel/UC id. This test needs one of the former.
+let chip = null;
+for (let attempt = 0; attempt < 6 && !chip; attempt += 1) {
+  chip = await w(`(() => {
+    const chips = [...document.querySelectorAll('.ytcm-tag-trigger')];
+    const chip = chips.find((c) => c.dataset.ytcmHandle) || null;
+    if (!chip) return null;
+    const r = chip.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2,
+             handle: chip.dataset.ytcmHandle, name: chip.dataset.ytcmName };
+  })()`);
+  if (!chip) {
+    await page.evaluate('window.scrollBy(0, 600)');
+    await sleep(1500);
+  }
+}
 check('a chip with a handle is available', !!chip && !!chip.handle, chip);
 await page.clickAt(chip.x, chip.y);
 await sleep(1000);

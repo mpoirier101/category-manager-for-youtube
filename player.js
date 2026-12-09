@@ -624,6 +624,15 @@
   });
   window.addEventListener("yt-page-data-updated", scheduleSync);
 
+  // In fullscreen the watch page's right column is gone, but our panel would
+  // keep painting over the video (and flash on every queue transition).
+  // YouTube requests fullscreen on <html>, so nothing is clipped for us.
+  const syncFullscreen = () => {
+    document.documentElement.toggleAttribute("data-ytcm-fullscreen", Boolean(document.fullscreenElement));
+  };
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  syncFullscreen();
+
   // Any click means the viewer is driving: stop expecting playback to land
   // where we sent it. Our own controls re-arm the expectation afterwards.
   document.addEventListener("click", () => {

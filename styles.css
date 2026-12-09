@@ -248,9 +248,9 @@
    ========================================================================== */
 #ytcm-popover {
   position: fixed;
-  /* Above the category view (999999), otherwise chips inside our own grid open
-     a popover underneath it and every click lands on the view. */
-  z-index: 1000000;
+  /* Above the category view and YouTube's page overlays (2202), otherwise chips
+     inside our own grid open a popover underneath it. */
+  z-index: 3000;
   width: 230px;
   background: var(--yt-spec-menu-background, #212121);
   color: var(--yt-spec-text-primary, #f1f1f1);
@@ -312,7 +312,10 @@
    ========================================================================== */
 #ytcm-main-view {
   position: relative;
-  z-index: 999999;
+  /* YouTube's own overlays (notification dropdown 2202, search suggestions)
+     live in the masthead. A huge z-index here painted over them, so the view
+     sits at 0: still above the page content it replaces, below every popup. */
+  z-index: 0;
   pointer-events: auto !important;
   background: var(--yt-spec-base-background, #0f0f0f);
   min-height: calc(100vh - 56px);
@@ -622,6 +625,17 @@
 .ytcm-qp-floating {
   background: var(--yt-spec-base-background, #0f0f0f);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Fullscreen: YouTube's layout drops the right column, yet the panel would
+   still paint over the video and flash while the queue switches videos. The
+   attribute is set by player.js; the :has() rule covers the moment before the
+   fullscreenchange event fires. */
+html[data-ytcm-fullscreen] #ytcm-queue-panel,
+html[data-ytcm-fullscreen] #ytcm-queue-float,
+html:has(.html5-video-player.ytp-fullscreen) #ytcm-queue-panel,
+html:has(.html5-video-player.ytp-fullscreen) #ytcm-queue-float {
+  display: none !important;
 }
 
 /* When YouTube's own right column is unusable, the queue becomes a fixed-width
