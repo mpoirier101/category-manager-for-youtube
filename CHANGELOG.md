@@ -2,6 +2,28 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.6.4
+
+- The category view no longer covers YouTube's own overlays: the notification
+  dropdown and the search suggestions now open above the grid.
+- The queue stays out of the picture in fullscreen. YouTube fullscreens the whole
+  document, so the panel painted over the video on every transition; it is hidden
+  while fullscreen is active and returns on exit.
+
+## 2.6.3
+
+- **Import** in the popup: reads a backup file and merges it in, which is how
+  data moves onto an install with a different extension ID.
+- Published unlisted on the Chrome Web Store. The store rejects a manifest
+  `key`, so the store build carries none and has its own ID; migration is
+  Backup then Import.
+- Manifest description trimmed to 100 characters (the store limit is 132).
+
+## 2.6.2
+
+- Bug-report and source links at the bottom of the popup.
+- Documented that the extension is desktop Chrome only.
+
 ## 2.6.1
 
 - Renamed to **Category Manager for YouTube** (trademark-safe store form).
