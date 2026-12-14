@@ -2,6 +2,15 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.6.5
+
+- Searching while a category view is open closes the view: the search results
+  now take the full width instead of being squeezed into a narrow strip beside
+  the grid. The view also gets out of the way on watch and Shorts pages.
+- Arriving at a category from a search page leaves the masthead in chip-bar
+  mode: the frosted background now stops at the masthead, so the top of the
+  grid (title, Play all, Refresh) is no longer hidden behind a translucent band.
+
 ## 2.6.4
 
 - The category view no longer covers YouTube's own overlays: the notification

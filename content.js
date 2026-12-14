@@ -902,6 +902,33 @@
   // -------------------------------------------------------------------------
   // Category view
   // -------------------------------------------------------------------------
+  // While the category view is up it replaces the page in #page-manager, which
+  // is a flex row: a sibling left visible (ytd-search after a search, for
+  // instance) is squeezed to a sliver beside us. Hide every other child and put
+  // back exactly what was there.
+  function hideOtherPages(view) {
+    const pageManager = document.getElementById("page-manager");
+    if (!pageManager) return;
+    for (const child of pageManager.children) {
+      if (child === view) continue;
+      if (child.dataset.ytcmPrevDisplay === undefined) {
+        child.dataset.ytcmPrevDisplay = child.style.display || "";
+      }
+      child.style.display = "none";
+    }
+  }
+
+  function restoreOtherPages() {
+    const pageManager = document.getElementById("page-manager");
+    if (!pageManager) return;
+    for (const child of pageManager.children) {
+      if (child.id === VIEW_ID) continue;
+      if (child.dataset.ytcmPrevDisplay === undefined) continue;
+      child.style.display = child.dataset.ytcmPrevDisplay;
+      delete child.dataset.ytcmPrevDisplay;
+    }
+  }
+
   async function ensureViewContainer() {
     for (let attempt = 0; attempt < 20; attempt += 1) {
       const pageManager = document.getElementById("page-manager");
@@ -912,8 +939,7 @@
           container.id = VIEW_ID;
           pageManager.prepend(container);
         }
-        const browse = document.querySelector("ytd-browse");
-        if (browse) browse.style.display = "none";
+        hideOtherPages(container);
         return container;
       }
       await sleep(150);
@@ -1375,8 +1401,7 @@
     const view = document.getElementById(VIEW_ID);
     if (view) view.remove();
 
-    const browse = document.querySelector("ytd-browse");
-    if (browse) browse.style.display = "";
+    restoreOtherPages();
 
     renderSidebar();
     scheduleTick();
@@ -1435,12 +1460,31 @@
   }
 
   function handleNavigation() {
-    if (activeCategoryId && !document.getElementById(VIEW_ID)) {
-      activeCategoryId = null;
-      // Leaving a category view must always put the feed back on screen.
-      const browse = document.querySelector("ytd-browse");
-      if (browse) browse.style.display = "";
-      renderSidebar();
+    if (activeCategoryId) {
+      // A search or a video is not a page this view can host. YouTube navigates
+      // there in place, so without this the view stayed mounted and the search
+      // results were squeezed into a narrow strip beside it.
+      const host = !(
+        location.pathname === "/watch" ||
+        location.pathname.startsWith("/results") ||
+        /^\/(shorts|live)\//.test(location.pathname)
+      );
+
+      if (!host) {
+        activeCategoryId = null;
+        viewToken += 1;
+        categoryVideos = [];
+        lastPaint = null;
+        const stale = document.getElementById(VIEW_ID);
+        if (stale) stale.remove();
+        restoreOtherPages();
+        renderSidebar();
+      } else if (!document.getElementById(VIEW_ID)) {
+        activeCategoryId = null;
+        // Leaving a category view must always put the feed back on screen.
+        restoreOtherPages();
+        renderSidebar();
+      }
     }
     scheduleTick();
   }

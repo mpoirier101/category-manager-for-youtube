@@ -808,3 +808,15 @@ ytd-watch-flexy.ytcm-column-mode #secondary {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* --------------------------------------------------------------------------
+   MASTHEAD GLASS
+   While a category view replaces the browse page, the masthead can still be in
+   "with-chipbar" mode (YouTube sets it from the page type, not from whether the
+   chip bar is on screen). #frosted-glass then reserves 112px - masthead plus
+   chip bar - and the top 56px of the category view sits under it. Clip the
+   glass to the masthead while our view is up.
+   -------------------------------------------------------------------------- */
+body:has(#ytcm-main-view) #content:has(ytd-masthead[frosted-glass-mode="with-chipbar"]) > #frosted-glass {
+  height: 56px !important;
+}
