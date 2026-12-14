@@ -18,6 +18,7 @@ const SUITES = [
   ["untag-sync-test.mjs", "an untag survives a stale record from the other machine"],
   ["filters-test.mjs", "popup wiring, watched/members filters, section hiding"],
   ["shorts-filter-test.mjs", "the Shorts filter hides and restores the shelf"],
+  ["chat-filter-test.mjs", "live chat is hidden, and fullscreen has no gap"],
   ["all-channels-test.mjs", "All channels always lands on, or refreshes, the feed"],
   ["category-loop-test.mjs", "opening a category never reload-loops"],
   ["header-test.mjs", "the category header keeps only Play all and Refresh"],

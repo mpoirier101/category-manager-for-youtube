@@ -2,6 +2,13 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.6.6
+
+- **Hide live chat**: new filter in the popup. On a live stream it hides the chat
+  panel, and in fullscreen it collapses the column the chat used - the video
+  then fills the screen instead of leaving a black gap on the right. On by
+  default.
+
 ## 2.6.5
 
 - Searching while a category view is open closes the view: the search results

@@ -820,3 +820,20 @@ ytd-watch-flexy.ytcm-column-mode #secondary {
 body:has(#ytcm-main-view) #content:has(ytd-masthead[frosted-glass-mode="with-chipbar"]) > #frosted-glass {
   height: 56px !important;
 }
+
+/* --------------------------------------------------------------------------
+   LIVE CHAT
+   Hidden while the filter is on. In fullscreen YouTube moves the chat into
+   #panels-full-bleed-container; hiding only the chat frame leaves that column
+   reserved (the player stays 1168px wide and the rest is black), so the whole
+   column is collapsed when it holds the chat. The panels column can also hold
+   a playlist panel, which is why the rule only fires when the chat is in it.
+   -------------------------------------------------------------------------- */
+html[data-ytcm-hide-chat] ytd-live-chat-frame,
+html[data-ytcm-hide-chat] #chat-container {
+  display: none !important;
+}
+
+html[data-ytcm-hide-chat] #panels-full-bleed-container:has(ytd-live-chat-frame) {
+  display: none !important;
+}

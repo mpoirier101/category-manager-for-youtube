@@ -74,7 +74,7 @@ hidden there too, using the red line YouTube draws.
 
 ### Filters (toolbar popup)
 
-Clicking the extension icon opens a small popup with four feed filters. They
+Clicking the extension icon opens a small popup with five feed filters. They
 apply everywhere YouTube renders video cards - the Subscriptions feed, Home,
 channel pages, search results - and to the category grids:
 
@@ -84,6 +84,9 @@ channel pages, search results - and to the category grids:
   from YouTube's own badge.
 - **Hide Shorts** - removes the Shorts shelf from feeds and any standalone Shorts
   card. On by default. Category grids never include Shorts either way.
+- **Hide live chat** - on a live stream, hides the chat panel; in fullscreen the
+  column it used is collapsed so the video fills the screen instead of leaving a
+  black gap on the right. On by default.
 - **Hide "Latest" / "Most relevant"** - removes those section headers from the
   Subscriptions feed entirely.
 
@@ -212,7 +215,7 @@ Set `YTCM_CHROME` if Chrome is not in its default location.
 | `sync.js` | Category/channel sync between computers through Chrome Sync |
 | `content.js` | Sidebar, card badges, category picker, category grid |
 | `player.js` | Right-column queue and automatic advance |
-| `popup.html`, `popup.js` | Toolbar popup: the four filters, sync status, backup |
+| `popup.html`, `popup.js` | Toolbar popup: the five filters, sync status, backup, import |
 | `styles.css` | All styling, using YouTube's own theme variables |
 
 **Where the videos come from.** Each channel's videos tab

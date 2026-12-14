@@ -41,7 +41,7 @@ const popup = await page.evaluate(`(() => {
            status: (document.getElementById('status') || {}).textContent || null };
 })()`);
 console.log('popup:', JSON.stringify(popup));
-check('the popup has four filters', popup.count === 4 && popup.ids.join(',') === 'f-watched,f-members,f-shorts,f-sections', popup);
+check('the popup has five filters', popup.count === 5 && popup.ids.join(',') === 'f-watched,f-members,f-shorts,f-sections,f-chat', popup);
 check('it offers sync, backup and import', ['Sync now', 'Backup', 'Import'].every((b) => popup.buttons.includes(b)), popup.buttons);
 check('it reports sync state', /records|signed/i.test(popup.status || ''), popup.status);
 

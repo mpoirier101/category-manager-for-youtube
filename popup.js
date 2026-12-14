@@ -11,16 +11,23 @@ const LEGACY_WATCHED_KEY = "ytcm_hide_watched";
 const DATA_KEY = "ytcm_data_v2";
 const PREFIX = "ytcm1:";
 
-const DEFAULTS = { hideWatched: true, hideMembersOnly: false, hideShorts: true, hideSections: false };
+  const DEFAULTS = {
+    hideWatched: true,
+    hideMembersOnly: false,
+    hideShorts: true,
+    hideSections: false,
+    hideLiveChat: true,
+  };
 
 const dot = document.getElementById("dot");
 const status = document.getElementById("status");
-const boxes = {
-  hideWatched: document.getElementById("f-watched"),
-  hideMembersOnly: document.getElementById("f-members"),
-  hideShorts: document.getElementById("f-shorts"),
-  hideSections: document.getElementById("f-sections"),
-};
+  const boxes = {
+    hideWatched: document.getElementById("f-watched"),
+    hideMembersOnly: document.getElementById("f-members"),
+    hideShorts: document.getElementById("f-shorts"),
+    hideSections: document.getElementById("f-sections"),
+    hideLiveChat: document.getElementById("f-chat"),
+  };
 
 function say(text) {
   status.textContent = text;

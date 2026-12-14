@@ -38,8 +38,16 @@
     hideMembersOnly: false,
     hideShorts: true,
     hideSections: false,
+    hideLiveChat: true,
   };
   let filters = { ...FILTER_DEFAULTS };
+
+  // Live chat is hidden with a root attribute so the CSS can also collapse the
+  // fullscreen panel column that just held the chat - hiding only the chat frame
+  // leaves the player the same width and a black column beside it.
+  function applyLiveChatFilter() {
+    document.documentElement.toggleAttribute("data-ytcm-hide-chat", Boolean(filters.hideLiveChat));
+  }
 
   async function loadFilters() {
     try {
@@ -1429,6 +1437,7 @@
 
     if (filters.hideSections) applySectionFilters();
     if (filters.hideShorts) applyShortsFilter();
+    applyLiveChatFilter();
 
     if (activeCategoryId) {
       // YouTube may swap out ytd-browse after we hid it.
@@ -1513,10 +1522,11 @@
     window.addEventListener("yt-page-data-updated", scheduleTick);
 
     // The popup writes the filter flags; this tab follows immediately.
-    chrome.storage.onChanged.addListener((changes, areaName) => {
-      if (areaName !== "local" || !changes[FILTERS_KEY]) return;
-      filters = { ...FILTER_DEFAULTS, ...(changes[FILTERS_KEY].newValue || {}) };
-      scanVideoCards();
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || !changes[FILTERS_KEY]) return;
+    filters = { ...FILTER_DEFAULTS, ...(changes[FILTERS_KEY].newValue || {}) };
+    applyLiveChatFilter();
+    scanVideoCards();
       applySectionFilters();
       applyShortsFilter();
       if (activeCategoryId && lastPaint) {

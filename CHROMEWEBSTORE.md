@@ -50,8 +50,9 @@ WHAT IT DOES
   Stop controls and YouTube's own Shift+P / Shift+N shortcuts.
 - Recent uploads only: the last 30 days, so a category stays current.
 - Filters, from the toolbar popup: hide videos you have watched more than 10% of,
-  hide members-only videos, hide Shorts, and hide the "Latest" / "Most relevant"
-  sections of the Subscriptions feed.
+  hide members-only videos, hide Shorts, hide the "Latest" / "Most relevant"
+  sections of the Subscriptions feed, and hide live chat - in fullscreen the
+  video then fills the screen instead of leaving a gap for the chat.
 - Sync between computers through Chrome Sync, so the same categories appear
   everywhere you sign in. A JSON backup is one click away in the popup.
 
@@ -133,6 +134,7 @@ moves categories, under the user's own account.
 
 | version | date | note |
 | --- | --- | --- |
+| 2.6.6 | 2026-12-14 | New Hide live chat filter; fullscreen chat column is collapsed so the player fills the screen. |
 | 2.6.5 | 2026-12-14 | Search now closes the category view (no more squeezed results); the masthead glass is clipped so the grid header is visible when arriving from search. |
 | 2.6.4 | 2026-12-09 | Layering: the category view no longer covers the notification dropdown or search suggestions; the queue is hidden in fullscreen. |
 | 2.6.3 | 2026-12-05 | Import button in the popup; manifest description trimmed to 100 chars; `key` removed for store upload. |
