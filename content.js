@@ -424,22 +424,18 @@
       if (!looksLikeShorts) continue;
 
       if (filters.hideShorts) {
-        shelf.dataset.ytcmShorts = "1";
-        shelf.style.display = "none";
+        if (shelf.dataset.ytcmShorts !== "1") shelf.dataset.ytcmShorts = "1";
       } else if (shelf.dataset.ytcmShorts === "1") {
         delete shelf.dataset.ytcmShorts;
-        shelf.style.display = "";
       }
     }
 
     // Shorts that render on their own (search results, channel grids).
     for (const item of document.querySelectorAll("ytd-reel-item-renderer")) {
       if (filters.hideShorts) {
-        item.dataset.ytcmShorts = "1";
-        item.style.display = "none";
+        if (item.dataset.ytcmShorts !== "1") item.dataset.ytcmShorts = "1";
       } else if (item.dataset.ytcmShorts === "1") {
         delete item.dataset.ytcmShorts;
-        item.style.display = "";
       }
     }
   }
@@ -492,13 +488,11 @@
     }
 
     if (hide) {
-      card.dataset.ytcmHidden = "1";
-      card.style.display = "none";
+      if (card.dataset.ytcmHidden !== "1") card.dataset.ytcmHidden = "1";
       return;
     }
     if (card.dataset.ytcmHidden === "1") {
       delete card.dataset.ytcmHidden;
-      card.style.display = "";
     }
   }
 
@@ -526,12 +520,10 @@
       if (!target) continue;
 
       if (matches && filters.hideSections) {
-        target.dataset.ytcmSection = "1";
-        target.style.display = "none";
+        if (target.dataset.ytcmSection !== "1") target.dataset.ytcmSection = "1";
       } else if (target.dataset.ytcmSection === "1") {
         // Switch off (or the heading changed): put it back exactly as found.
         delete target.dataset.ytcmSection;
-        target.style.display = "";
       }
     }
   }

@@ -837,3 +837,17 @@ html[data-ytcm-hide-chat] #chat-container {
 html[data-ytcm-hide-chat] #panels-full-bleed-container:has(ytd-live-chat-frame) {
   display: none !important;
 }
+
+/* --------------------------------------------------------------------------
+   FILTER ATTRIBUTES ARE THE SOURCE OF TRUTH
+   The card, Shorts and section filters only set those data attributes; CSS does
+   the hiding. This keeps us out of YouTube's inline display (it sets that on
+   recycled renderers and shelves), so restoring a filter never overwrites what
+   YouTube itself wanted. !important is needed because that inline style wins
+   over a plain rule.
+   -------------------------------------------------------------------------- */
+[data-ytcm-hidden="1"],
+[data-ytcm-shorts="1"],
+[data-ytcm-section="1"] {
+  display: none !important;
+}

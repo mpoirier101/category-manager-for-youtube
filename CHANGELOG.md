@@ -2,6 +2,15 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.6.8
+
+- Filtered cards, Shorts and sections are now hidden by a CSS rule keyed on their
+  data attribute instead of an inline display:none. The attribute is the single
+  source of truth, and YouTube's own inline display on recycled renderers is
+  never touched, so restoring a filter puts back exactly what YouTube had.
+  The observer only watches childList, so these attribute writes never fed back
+  into it; hiding only in CSS removes the inline style writes entirely.
+
 ## 2.6.7
 
 - Performance: every page mutation used to start a full pass - hundreds per

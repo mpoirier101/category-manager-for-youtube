@@ -134,6 +134,7 @@ moves categories, under the user's own account.
 
 | version | date | note |
 | --- | --- | --- |
+| 2.6.8 | 2026-12-19 | Filter hiding moved from inline style to CSS on the data attribute; YouTube inline display untouched. |
 | 2.6.7 | 2026-12-19 | Performance: coalesced passes, cached per-card lookups, skipped unchanged cards. |
 | 2.6.6 | 2026-12-14 | New Hide live chat filter; fullscreen chat column is collapsed so the player fills the screen. |
 | 2.6.5 | 2026-12-14 | Search now closes the category view (no more squeezed results); the masthead glass is clipped so the grid header is visible when arriving from search. |
