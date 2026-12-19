@@ -2,6 +2,15 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.6.7
+
+- Performance: every page mutation used to start a full pass - hundreds per
+  minute on a watch page - and each pass read layout for every card. Passes are
+  now coalesced (at most one every 250ms), per-card lookups are cached, cards
+  whose video and chip are unchanged are skipped, and the whole-page section and
+  Shorts passes run at most once a second. On the subscriptions feed a 15s idle
+  window went from 137 passes (~30s of work) to 4 (~0.2s).
+
 ## 2.6.6
 
 - **Hide live chat**: new filter in the popup. On a live stream it hides the chat

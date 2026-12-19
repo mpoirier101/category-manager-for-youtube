@@ -26,6 +26,19 @@
   let popoverSelector = null;
   let tickScheduled = false;
   let lastPaint = null;
+  let lastPagePass = 0;
+
+  // Per-card caches. YouTube recycles its renderers, so every cached element is
+  // validated with isConnected before use; a recycled card simply re-queries.
+  const cardRefs = new WeakMap();
+  function cardRef(card) {
+    let refs = cardRefs.get(card);
+    if (!refs) {
+      refs = {};
+      cardRefs.set(card, refs);
+    }
+    return refs;
+  }
 
   // Above this percentage of a video watched, it counts as "seen".
   const WATCHED_THRESHOLD = 10;
@@ -46,7 +59,13 @@
   // fullscreen panel column that just held the chat - hiding only the chat frame
   // leaves the player the same width and a black column beside it.
   function applyLiveChatFilter() {
-    document.documentElement.toggleAttribute("data-ytcm-hide-chat", Boolean(filters.hideLiveChat));
+    const root = document.documentElement;
+    const wanted = Boolean(filters.hideLiveChat);
+    // Only touch the DOM when it actually changes; a pass runs several times a
+    // second and an attribute write wakes YouTube's own observers.
+    if (root.hasAttribute("data-ytcm-hide-chat") !== wanted) {
+      root.toggleAttribute("data-ytcm-hide-chat", wanted);
+    }
   }
 
   async function loadFilters() {
@@ -446,14 +465,24 @@
    */
   function applyCardFilters(card) {
     // Nested renderers (rich item > lockup) would otherwise leave an empty cell.
-    if (card.parentElement && card.parentElement.closest(CARD_SELECTOR)) return;
+    const refs = cardRef(card);
+    if (refs.nested === undefined) {
+      refs.nested = Boolean(card.parentElement && card.parentElement.closest(CARD_SELECTOR));
+    }
+    if (refs.nested) return;
 
     let hide = false;
 
     if (filters.hideWatched) {
-      const segment = card.querySelector(
-        ".ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment"
-      );
+      // The segment is cached: only its inline width matters, and re-querying
+      // it for every card on every pass was a large part of the old cost.
+      let segment = refs.segment;
+      if (!segment || !segment.isConnected) {
+        segment = card.querySelector(
+          ".ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment"
+        );
+        refs.segment = segment || null;
+      }
       const pct = segment ? parseFloat(segment.style.width || "0") : 0;
       hide = Number.isFinite(pct) && pct > WATCHED_THRESHOLD;
     }
@@ -537,11 +566,26 @@
     document.querySelectorAll(CARD_SELECTOR).forEach((card) => {
       applyCardFilters(card);
 
-      const thumbLink = card.querySelector(THUMB_SELECTOR);
+      const refs = cardRef(card);
+      let thumbLink = refs.thumb;
+      if (!thumbLink || !thumbLink.isConnected) {
+        thumbLink = card.querySelector(THUMB_SELECTOR);
+        refs.thumb = thumbLink || null;
+      }
       if (!thumbLink) return;
 
       const videoId = extractVideoId(thumbLink.getAttribute("href"));
       if (!videoId) return;
+
+      // Fast path: the chip is there and this card still shows the same video.
+      // The old code walked the channel link and called getBoundingClientRect
+      // for every card on every pass, even when nothing had changed.
+      let existing = refs.chip;
+      if (!existing || !existing.isConnected) {
+        existing = card.querySelector(".ytcm-tag-trigger");
+        refs.chip = existing || null;
+      }
+      if (existing && card.dataset.ytcmVideo === videoId) return;
 
       // The chip lives next to the channel name. YouTube's inline preview
       // covers the thumbnail within a few hundred ms of hovering, so a
@@ -560,8 +604,6 @@
         host = compact.host;
       }
       if (!host) return;
-
-      const existing = card.querySelector(".ytcm-tag-trigger");
 
       // YouTube recycles these renderers. When a card starts showing a
       // different video, refresh it instead of skipping it forever — and
@@ -592,6 +634,7 @@
       });
 
       host.appendChild(badge);
+      refs.chip = badge;
       card.dataset.ytcmVideo = videoId;
     });
   }
@@ -1435,8 +1478,15 @@
     ensureWatchPageButton();
     ensureChannelPageButton();
 
-    if (filters.hideSections) applySectionFilters();
-    if (filters.hideShorts) applyShortsFilter();
+    // The section and Shorts passes each query the whole page. They change
+    // rarely, so run them on the first pass after navigation and then at most
+    // once a second.
+    const now = performance.now();
+    if (now - lastPagePass > 1000) {
+      lastPagePass = now;
+      if (filters.hideSections) applySectionFilters();
+      if (filters.hideShorts) applyShortsFilter();
+    }
     applyLiveChatFilter();
 
     if (activeCategoryId) {
@@ -1453,22 +1503,19 @@
     if (tickScheduled) return;
     tickScheduled = true;
 
-    let ran = false;
-    const tick = () => {
-      if (ran) return;
-      ran = true;
+    // YouTube mutates the page constantly (chat, comments, timers), and every
+    // mutation used to schedule a full pass - hundreds per minute on a watch
+    // page. One trailing pass per 250ms is enough: it coalesces bursts.
+    setTimeout(() => {
       tickScheduled = false;
+      // Nothing in a hidden tab needs scanning; visibilitychange re-schedules.
+      if (document.hidden) return;
       runTick();
-    };
-
-    // rAF is the cheap path, but browsers pause it while the tab is hidden or
-    // the window is occluded, which would leave the sidebar and chips missing
-    // until the next interaction. The timeout guarantees the pass still runs.
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
-    setTimeout(tick, 250);
+    }, 250);
   }
 
   function handleNavigation() {
+    lastPagePass = 0;
     if (activeCategoryId) {
       // A search or a video is not a page this view can host. YouTube navigates
       // there in place, so without this the view stayed mounted and the search
@@ -1520,6 +1567,11 @@
 
     window.addEventListener("yt-navigate-finish", handleNavigation);
     window.addEventListener("yt-page-data-updated", scheduleTick);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      lastPagePass = 0;
+      scheduleTick();
+    });
 
     // The popup writes the filter flags; this tab follows immediately.
   chrome.storage.onChanged.addListener((changes, areaName) => {
