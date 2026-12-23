@@ -42,13 +42,17 @@ YouTube mobile app, and mobile browsers cannot install extensions.
 
 WHAT IT DOES
 
-- Categories in the sidebar: create, rename, delete. A channel can belong to
-  several categories, and the list is always A-Z.
+- Categories in the sidebar: create, rename (inline), delete. A channel can
+  belong to several categories, and the list is always A-Z.
 - Tag from anywhere: a + Tag chip beside the channel name on any card, a + Tag button on a video page, and one beside Subscribe on every channel page - including channels with no Home tab.
 - Play all: a category becomes a queue in the watch page's right-hand column.
   Videos advance in place, without reloading the page, with previous - next -
   Stop controls and YouTube's own Shift+P / Shift+N shortcuts.
-- Recent uploads only: the last 30 days, so a category stays current.
+- Recent uploads only: 30 days by default, editable (1-365) in the popup.
+- Sort the category grid newest first or oldest first; Play all follows the
+  order shown.
+- Channel Videos tab: a Play all button beside Latest / Popular / Oldest plays
+  what the tab is showing.
 - Filters, from the toolbar popup: hide videos you have watched more than 10% of,
   hide members-only videos, hide Shorts, hide the "Latest" / "Most relevant"
   sections of the Subscriptions feed, and hide live chat - in fullscreen the
@@ -134,6 +138,7 @@ moves categories, under the user's own account.
 
 | version | date | note |
 | --- | --- | --- |
+| 2.7.0 | 2026-12-23 | Rename a category inline; sort the category grid; Play all on a channel Videos tab; editable day window; Changelog link in the popup. |
 | 2.6.8 | 2026-12-19 | Filter hiding moved from inline style to CSS on the data attribute; YouTube inline display untouched. |
 | 2.6.7 | 2026-12-19 | Performance: coalesced passes, cached per-card lookups, skipped unchanged cards. |
 | 2.6.6 | 2026-12-14 | New Hide live chat filter; fullscreen chat column is collapsed so the player fills the screen. |

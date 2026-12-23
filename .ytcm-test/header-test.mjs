@@ -1,5 +1,5 @@
 /**
- * The category header keeps only Play all and Refresh.
+ * The category header keeps Play all, the sort toggle and Refresh.
  */
 import { attachPage, sleep } from './lib.mjs';
 import { check } from './h.mjs';
@@ -65,6 +65,30 @@ check('Play all is still there', header.buttons.some((b) => /Play all/.test(b)),
 check('Refresh is still there', header.buttons.some((b) => /Refresh/.test(b)), header.buttons);
 check('Hide watched is gone', !header.buttons.some((b) => /Hide watched/.test(b)), header.buttons);
 check('Back to feed is gone', !header.buttons.some((b) => /Back to feed/.test(b)), header.buttons);
+check('the sort button sits between Play all and Refresh',
+  /Play all/.test(header.buttons[0] || '') && /Newest|Oldest/.test(header.buttons[1] || '') && /Refresh/.test(header.buttons[2] || ''),
+  header.buttons);
+
+// the sort toggle reorders the list in place
+const order = async () =>
+  (await w(`[...document.querySelectorAll('#ytcm-main-view .ytcm-card .ytcm-card-title')].map((t) => t.textContent.trim())`));
+const label = async () =>
+  (await w(`(() => { const b = [...document.querySelectorAll('#ytcm-main-view .ytcm-view-header button')].find((x) => /Newest|Oldest/.test(x.textContent)); return b ? b.textContent.trim() : null; })()`));
+const before = await order();
+const beforeLabel = await label();
+const sortPt = await w(`(() => {
+  const b = [...document.querySelectorAll('#ytcm-main-view .ytcm-view-header button')].find((x) => /Newest|Oldest/.test(x.textContent));
+  if (!b) return null;
+  const r = b.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+})()`);
+if (sortPt) await page.clickAt(sortPt.x, sortPt.y);
+await sleep(2000);
+const after = await order();
+const afterLabel = await label();
+console.log('sort:', JSON.stringify({ beforeLabel, afterLabel, beforeFirst: before[0], afterFirst: after[0] }));
+check('the sort button toggles the label', beforeLabel !== afterLabel && !!afterLabel, { beforeLabel, afterLabel });
+check('the list is reordered', JSON.stringify(before) !== JSON.stringify(after) && after.length === before.length, { before, after });
 
 // the popup filter still drives the grid
 await w(`chrome.storage.local.set({ ytcm_filters_v1: { hideWatched: true, hideMembersOnly: false, hideSections: false } })`);

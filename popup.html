@@ -44,6 +44,17 @@
       .row:hover { background: rgba(255, 255, 255, 0.06); }
       .row input { margin: 1px 0 0; accent-color: var(--accent); }
       .row small { display: block; color: var(--muted); font-size: 11px; }
+      .days-row { align-items: center; }
+      .days-row input[type="number"] {
+        margin: 0 0 0 auto;
+        width: 64px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--fg);
+        font: inherit;
+      }
       footer {
         padding: 8px 12px 10px;
         border-top: 1px solid var(--line);
@@ -99,6 +110,10 @@
         <input type="checkbox" id="f-chat" />
         <span>Hide live chat<small>Chat panel, and the gap it leaves in fullscreen</small></span>
       </label>
+      <label class="row days-row">
+        <span>Days of uploads<small>How far back a category looks</small></span>
+        <input type="number" id="days" min="1" max="365" step="1" inputmode="numeric" />
+      </label>
     </main>
 
     <footer>
@@ -112,6 +127,9 @@
       <div class="links">
         <a href="https://github.com/mpoirier101/category-manager-for-youtube/issues"
            target="_blank" rel="noreferrer">Report a bug</a>
+        <span>·</span>
+        <a href="https://github.com/mpoirier101/category-manager-for-youtube/blob/main/CHANGELOG.md"
+           target="_blank" rel="noreferrer">Changelog</a>
         <span>·</span>
         <a href="https://github.com/mpoirier101/category-manager-for-youtube"
            target="_blank" rel="noreferrer">Source</a>

@@ -2,6 +2,19 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.7.0
+
+- Rename a category: an inline pencil on hover in the sidebar; Enter saves,
+  Escape cancels, names already in use are refused. The store listing already
+  claimed this existed.
+- Sort button in the category header, between Play all and Refresh: reorders the
+  current list newest-first / oldest-first without refetching; Play all queues
+  that order.
+- Play all on a channel's Videos tab, right of the Latest / Popular / Oldest
+  chips: queues the videos currently shown, in the order the chip puts them.
+- Editable upload window: "Days of uploads" in the popup (1-365, default 30).
+- Changelog link in the popup footer beside Report a bug and Source.
+
 ## 2.6.8
 
 - Filtered cards, Shorts and sections are now hidden by a CSS rule keyed on their

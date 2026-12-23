@@ -7,6 +7,9 @@
  */
 
 const FILTERS_KEY = "ytcm_filters_v1";
+const SETTINGS_KEY = "ytcm_settings_v1";
+const DEFAULT_DAYS = 30;
+const MAX_DAYS = 365;
 const LEGACY_WATCHED_KEY = "ytcm_hide_watched";
 const DATA_KEY = "ytcm_data_v2";
 const PREFIX = "ytcm1:";
@@ -76,6 +79,22 @@ async function refreshSync() {
 
 async function init() {
   paint(await readFilters());
+
+  const daysInput = document.getElementById("days");
+  if (daysInput) {
+    const stored = await chrome.storage.local.get(SETTINGS_KEY);
+    const days = (stored[SETTINGS_KEY] && stored[SETTINGS_KEY].days) || DEFAULT_DAYS;
+    daysInput.value = String(days);
+    daysInput.addEventListener("change", async () => {
+      const wanted = Math.min(MAX_DAYS, Math.max(1, Math.round(Number(daysInput.value) || DEFAULT_DAYS)));
+      daysInput.value = String(wanted);
+      const current = await chrome.storage.local.get(SETTINGS_KEY);
+      await chrome.storage.local.set({
+        [SETTINGS_KEY]: { ...(current[SETTINGS_KEY] || {}), days: wanted },
+      });
+      say("Saved. Categories will look back " + wanted + " days.");
+    });
+  }
 
   Object.entries(boxes).forEach(([key, box]) => {
     if (!box) return;

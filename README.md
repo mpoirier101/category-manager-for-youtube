@@ -43,6 +43,8 @@ the YouTube tab.
 - **Remove from a category:** open a category and click the **★ n** chip on any
   of its cards, then untick that category - the grid updates immediately.
 - **Remove:** untick the category in that same popover.
+- **Rename a category:** hover it in the sidebar and click the pencil (**?**), type
+  the new name, then Enter (Escape cancels). A name already in use is refused.
 - **Delete a category:** hover it in the sidebar and click ---.
 - **Order:** the sidebar and the picker always list categories A->Z
   (case-insensitive); *All channels (feed)* stays pinned at the top.
@@ -57,9 +59,14 @@ Clicking a category shows a grid of recent uploads from every channel in it,
 sorted newest first. Cards follow YouTube's own layout: thumbnail, two-line
 title, then the channel's avatar, its name, the view count and the publish time.
 
-**Only the last 30 days are shown.** If nothing in a category was published in
+**Only the last 30 days are shown** by default. The number is editable in the
+popup (**Days of uploads**, 1-365). If nothing in a category was published in
 that window, the view says so and Play all is disabled - it queues the same
-30-day list you are looking at.
+list you are looking at.
+
+**Sort:** the category header has a sort button between **Play all** and
+**Refresh**. It sorts the current list between newest first (?) and oldest
+first (?) without refetching; **Play all** queues that same order.
 
 Four big thumbnails across, filling the window - the same density as YouTube's
 own subscription grid on a 1080p or 4K screen. Narrower windows drop to three
@@ -71,6 +78,11 @@ default, and the ones you have not are drawn with YouTube's red resume line so
 the progress is visible. Switch the filter in the toolbar popup; the category
 header reports how many were hidden. The same rule applies to YouTube's own feeds: cards watched past 10% are
 hidden there too, using the red line YouTube draws.
+
+### Channel Videos tab
+On a channel's **Videos** tab a **? Play all** button sits right of the
+*Latest / Popular / Oldest* chips. It queues the videos currently shown, in the
+order the selected chip puts them - what you see is what plays.
 
 ### Filters (toolbar popup)
 
@@ -90,9 +102,10 @@ channel pages, search results - and to the category grids:
 - **Hide "Latest" / "Most relevant"** - removes those section headers from the
   Subscriptions feed entirely.
 
-Toggling one takes effect in the open tab immediately; no reload. The popup also
-shows how many records are synced, a **Sync now** button, and a **Backup**
-button that downloads the categories as JSON.
+Toggling one takes effect in the open tab immediately; no reload. The same popup
+holds **Days of uploads** (how far back a category looks, default 30), shows how
+many records are synced, and has **Sync now**, **Backup**, **Import**, and links
+to *Report a bug*, the *Changelog* and the source.
 
 ### Backup
 

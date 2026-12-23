@@ -27,6 +27,8 @@
   let tickScheduled = false;
   let lastPaint = null;
   let lastPagePass = 0;
+  // Category grid order: "newest" (YouTube's default) or "oldest".
+  let categorySort = "newest";
 
   // Per-card caches. YouTube recycles its renderers, so every cached element is
   // validated with isConnected before use; a recycled card simply re-queries.
@@ -45,6 +47,7 @@
 
   // Feed filters, toggled from the toolbar popup.
   const FILTERS_KEY = "ytcm_filters_v1";
+  const SETTINGS_KEY = "ytcm_settings_v1";
   const LEGACY_WATCHED_KEY = "ytcm_hide_watched";
   const FILTER_DEFAULTS = {
     hideWatched: true,
@@ -329,11 +332,71 @@
         });
       });
 
-      meta.append(count, remove);
+      const rename = document.createElement("button");
+      rename.className = "ytcm-edit-btn";
+      rename.type = "button";
+      rename.title = "Rename category";
+      rename.textContent = "\u270E";
+      rename.addEventListener("click", (event) => {
+        event.stopPropagation();
+        beginRenameCategory(item, name, category);
+      });
+
+      meta.append(count, rename, remove);
       item.append(name, meta);
       item.addEventListener("click", () => activateCategory(category.id));
       list.append(item);
     });
+  }
+
+  /**
+   * Inline rename: the name span becomes an input. Enter (or leaving the
+   * field) saves; Escape cancels. The name is the category's only label, so it
+   * is the same text the sidebar, the view header and the picker show.
+   */
+  function beginRenameCategory(item, nameSpan, category) {
+    if (item.querySelector(".ytcm-cat-name-input")) return;
+
+    const input = document.createElement("input");
+    input.className = "ytcm-cat-name-input";
+    input.value = category.name;
+    input.maxLength = 32;
+    input.setAttribute("aria-label", "Category name");
+    nameSpan.replaceWith(input);
+    input.focus();
+    input.select();
+
+    let finished = false;
+    const finish = (save) => {
+      if (finished) return;
+      finished = true;
+      const value = input.value.trim();
+      const renamed =
+        save && value && value !== category.name
+          ? YTCM.renameCategory(category.id, value)
+          : null;
+      if (renamed) {
+        YTCM.persist().then(() => {
+          renderSidebar();
+          updateAllBadges();
+          if (activeCategoryId === category.id) showCategoryView(category.id);
+        });
+      } else {
+        renderSidebar();
+      }
+    };
+
+    input.addEventListener("click", (event) => event.stopPropagation());
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        finish(true);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        finish(false);
+      }
+    });
+    input.addEventListener("blur", () => finish(true));
   }
 
   
@@ -838,6 +901,91 @@
     updateBadgeLabels();
   }
 
+  // -------------------------------------------------------------------------
+  // Channel "Videos" tab: Play all
+  // -------------------------------------------------------------------------
+  const CHANNEL_PLAYALL_ID = "ytcm-channel-playall";
+
+  function onChannelVideosTab() {
+    return /^\/(@[\w.-]+|channel\/UC[\w-]{22})\/videos\/?$/.test(location.pathname);
+  }
+
+  /** The cards actually on screen, in YouTube's current order. */
+  function channelTabVideos() {
+    const identity = channelPageIdentity();
+    const channelName = (identity && identity.name) || "Channel";
+    const out = [];
+    const seen = new Set();
+    for (const card of document.querySelectorAll(
+      "ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer"
+    )) {
+      if (card.dataset.ytcmHidden === "1") continue;
+      const link = card.querySelector('a[href*="/watch?v="]');
+      if (!link) continue;
+      const id = extractVideoId(link.getAttribute("href"));
+      if (!id || seen.has(id)) continue;
+      if (card.querySelector('a[href*="/shorts/"]')) continue;
+      seen.add(id);
+      const titleEl = card.querySelector("#video-title, a#video-title, h3");
+      const title = ((titleEl && titleEl.textContent) || "").trim() || "Untitled";
+      out.push({ id, title, channel: channelName, thumbnail: YTCM.thumb(id) });
+    }
+    return out;
+  }
+
+  async function startChannelPlayAll(button) {
+    const videos = channelTabVideos();
+    if (videos.length === 0) {
+      alert("No videos to play on this tab.");
+      return;
+    }
+    const identity = channelPageIdentity();
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing\u2026";
+    try {
+      await YTCM.startQueue(videos, (identity && identity.name) || "Channel", null);
+      location.assign("/watch?v=" + videos[0].id);
+    } catch (error) {
+      console.error("[YTCM] channel Play all failed", error);
+      alert("Could not start the queue. See the console for details.");
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+    }
+  }
+
+  function ensureChannelPlayAll() {
+    const existing = document.getElementById(CHANNEL_PLAYALL_ID);
+    if (!onChannelVideosTab()) {
+      if (existing) existing.remove();
+      return;
+    }
+    const holder = document.querySelector(
+      "chip-bar-view-model .ytChipBarViewModelChipBarScrollContainer, chip-bar-view-model"
+    );
+    if (!holder) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) {
+      if (!holder.contains(existing)) holder.append(existing);
+      return;
+    }
+    const button = document.createElement("button");
+    button.id = CHANNEL_PLAYALL_ID;
+    button.type = "button";
+    button.className = "ytcm-back-btn ytcm-primary ytcm-channel-playall";
+    button.textContent = "\u25B6 Play all";
+    button.title = "Play the videos shown on this tab";
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      startChannelPlayAll(button);
+    });
+    holder.append(button);
+  }
+
   function openCategoryPopover(anchorEl, selector) {
     if (!selector || (!selector.name && !selector.id && !selector.handle)) return;
 
@@ -1085,7 +1233,7 @@
   }
 
   function paintCategoryResults(container, category, result) {
-    const days = result.windowDays || YTCM.RECENT_WINDOW_DAYS;
+    const days = result.windowDays || YTCM.getWindowDays();
     const channels = result.channelCount;
 
     // Videos with meaningful watch progress carry YouTube's red resume line.
@@ -1099,6 +1247,18 @@
     if (filters.hideMembersOnly) {
       videos = videos.filter((video) => !video.membersOnly);
     }
+    // The sort button acts on this list only - no refetch.
+    videos = videos
+      .slice()
+      .sort((a, b) => {
+        const av = a.publishedAt || 0;
+        const bv = b.publishedAt || 0;
+        // Videos whose date could not be scraped stay last in both directions.
+        if (!av && !bv) return 0;
+        if (!av) return 1;
+        if (!bv) return -1;
+        return categorySort === "oldest" ? av - bv : bv - av;
+      });
     categoryVideos = videos;
     lastPaint = { container, category, result };
 
@@ -1119,8 +1279,21 @@
     );
     playAll.disabled = videos.length === 0;
 
+    const sortButton = makeButton(
+      categorySort === "oldest" ? "\u2191 Oldest first" : "\u2193 Newest first",
+      "ytcm-back-btn ytcm-sort-btn",
+      () => {
+        categorySort = categorySort === "oldest" ? "newest" : "oldest";
+        if (lastPaint) {
+          paintCategoryResults(lastPaint.container, lastPaint.category, lastPaint.result);
+        }
+      }
+    );
+    sortButton.title = "Sort the current list";
+
     actions.append(
       playAll,
+      sortButton,
       makeButton("Refresh", "ytcm-back-btn", () =>
         showCategoryView(category.id, { force: true })
       )
@@ -1368,7 +1541,7 @@
       if (videos.length === 0) {
         alert(
           "No videos from this category in the last " +
-            YTCM.RECENT_WINDOW_DAYS +
+            YTCM.getWindowDays() +
             " days."
         );
         return;
@@ -1469,6 +1642,7 @@
     ensureSidebar();
     ensureWatchPageButton();
     ensureChannelPageButton();
+    ensureChannelPlayAll();
 
     // The section and Shorts passes each query the whole page. They change
     // rarely, so run them on the first pass after navigation and then at most
@@ -1539,6 +1713,7 @@
 
   async function init() {
     await YTCM.load();
+    await YTCM.loadSettings();
     if (YTCM.sync) YTCM.sync.init();
     await loadFilters();
 
@@ -1565,12 +1740,20 @@
       scheduleTick();
     });
 
-    // The popup writes the filter flags; this tab follows immediately.
-  chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName !== "local" || !changes[FILTERS_KEY]) return;
-    filters = { ...FILTER_DEFAULTS, ...(changes[FILTERS_KEY].newValue || {}) };
-    applyLiveChatFilter();
-    scanVideoCards();
+    // The popup writes the filter flags and the day window; this tab follows
+    // immediately.
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== "local") return;
+
+      if (changes[SETTINGS_KEY]) {
+        YTCM.setWindowDays(changes[SETTINGS_KEY].newValue?.days);
+        if (activeCategoryId) showCategoryView(activeCategoryId);
+      }
+
+      if (!changes[FILTERS_KEY]) return;
+      filters = { ...FILTER_DEFAULTS, ...(changes[FILTERS_KEY].newValue || {}) };
+      applyLiveChatFilter();
+      scanVideoCards();
       applySectionFilters();
       applyShortsFilter();
       if (activeCategoryId && lastPaint) {
@@ -1609,6 +1792,7 @@
       ensureSidebar();
       ensureWatchPageButton();
     ensureChannelPageButton();
+    ensureChannelPlayAll();
     }, 1500);
   }
 

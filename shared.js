@@ -16,13 +16,44 @@ var YTCM = (function () {
   const STORAGE_KEY = "ytcm_data_v2";
   const LEGACY_KEY = "ytcm_channel_data_v1";
   const QUEUE_KEY = "ytcm_queue_v1";
+  const SETTINGS_KEY = "ytcm_settings_v1";
 
   const CHANNEL_ID_RE = /^UC[\w-]{22}$/;
   const CACHE_TTL_MS = 15 * 60 * 1000;
   const AVATAR_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-  const RECENT_WINDOW_DAYS = 30;
-  const RECENT_WINDOW_MS = RECENT_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+  const DEFAULT_WINDOW_DAYS = 30;
+  const MAX_WINDOW_DAYS = 365;
   const CONCURRENCY = 4;
+
+  // How far back a category looks, in days. Editable in the popup and stored
+  // with the other local settings.
+  let windowDays = DEFAULT_WINDOW_DAYS;
+
+  function clampWindowDays(value) {
+    const number = Math.round(Number(value));
+    if (!Number.isFinite(number) || number < 1) return DEFAULT_WINDOW_DAYS;
+    return Math.min(MAX_WINDOW_DAYS, number);
+  }
+
+  function getWindowDays() {
+    return windowDays;
+  }
+
+  function setWindowDays(value) {
+    windowDays = clampWindowDays(value);
+    return windowDays;
+  }
+
+  async function loadSettings() {
+    try {
+      const stored = await chrome.storage.local.get(SETTINGS_KEY);
+      const days = stored[SETTINGS_KEY] && stored[SETTINGS_KEY].days;
+      setWindowDays(days);
+    } catch (error) {
+      setWindowDays(DEFAULT_WINDOW_DAYS);
+    }
+    return windowDays;
+  }
 
   const state = { categories: [], channels: {} };
   const changeListeners = new Set();
@@ -233,6 +264,22 @@ var YTCM = (function () {
       updatedAt: at,
     };
     state.categories.push(category);
+    return category;
+  }
+
+  function renameCategory(categoryId, name) {
+    const clean = String(name || "").trim();
+    if (!clean) return null;
+    const category = findCategory(categoryId);
+    if (!category) return null;
+    const clash = state.categories.find(
+      (other) =>
+        other.id !== categoryId && other.name.toLowerCase() === clean.toLowerCase()
+    );
+    if (clash) return null;
+    if (category.name === clean) return category;
+    category.name = clean;
+    category.updatedAt = Date.now();
     return category;
   }
 
@@ -910,11 +957,11 @@ var YTCM = (function () {
 
     collected.sort((a, b) => b.publishedAt - a.publishedAt);
 
-    // Only the last RECENT_WINDOW_DAYS are shown. The feed hands back at most
+    // Only the last windowDays are shown. The feed hands back at most
     // 15 uploads per channel, so for very prolific channels this window covers
     // fewer uploads than the channel actually published in that period.
     // Shorts are dropped entirely: the user hides them on YouTube itself.
-    const cutoff = Date.now() - RECENT_WINDOW_MS;
+    const cutoff = Date.now() - windowDays * 24 * 60 * 60 * 1000;
 
     const seen = new Set();
     const videos = [];
@@ -938,7 +985,7 @@ var YTCM = (function () {
       videos,
       errors,
       channelCount: channels.length,
-      windowDays: RECENT_WINDOW_DAYS,
+      windowDays,
       olderCount,
       shortsCount,
     };
@@ -1063,7 +1110,11 @@ var YTCM = (function () {
 
   return {
     state,
-    RECENT_WINDOW_DAYS,
+    DEFAULT_WINDOW_DAYS,
+    MAX_WINDOW_DAYS,
+    getWindowDays,
+    setWindowDays,
+    loadSettings,
     load,
     persist,
     reindex,
@@ -1076,6 +1127,7 @@ var YTCM = (function () {
     upsertChannel,
     findCategory,
     createCategory,
+    renameCategory,
     deleteCategory,
     setChannelCategory,
     buildBackup,

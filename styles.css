@@ -851,3 +851,38 @@ html[data-ytcm-hide-chat] #panels-full-bleed-container:has(ytd-live-chat-frame) 
 [data-ytcm-section="1"] {
   display: none !important;
 }
+
+   /* Rename: pencil beside the count, shown with the delete button on hover. */
+   .ytcm-edit-btn {
+     display: none;
+     background: transparent;
+     border: none;
+     color: var(--yt-spec-text-secondary, #aaaaaa);
+     cursor: pointer;
+     font-size: 13px;
+     padding: 2px 4px;
+     line-height: 1;
+   }
+   .ytcm-cat-item:hover .ytcm-edit-btn { display: inline-block; }
+   .ytcm-edit-btn:hover {
+     color: var(--yt-spec-text-primary, #f1f1f1);
+     background: rgba(255, 255, 255, 0.12);
+   }
+   .ytcm-cat-name-input {
+     flex: 1 1 auto;
+     min-width: 0;
+     padding: 2px 4px;
+     border: 1px solid var(--yt-spec-text-secondary, #aaaaaa);
+     border-radius: 4px;
+     background: rgba(255, 255, 255, 0.08);
+     color: var(--yt-spec-text-primary, #f1f1f1);
+     font: inherit;
+   }
+
+/* Channel "Videos" tab: Play all sits right of the Latest/Popular/Oldest chips. */
+.ytcm-channel-playall {
+  margin-left: 8px;
+  flex: 0 0 auto;
+  align-self: center;
+  white-space: nowrap;
+}
