@@ -2,6 +2,17 @@
 
 Notable changes, newest first. Versions follow the extension's manifest version.
 
+## 2.7.1
+
+- Upcoming premieres: YouTube lists them with "Premieres DD/MM/YYYY, HH:MM" and
+  no view count, which the scraper read as publishedAt 0. The date is now parsed
+  (day-first, month-first when the first field cannot be a month), the video is
+  flagged upcoming, and its card shows "Premieres 25 Dec 2026".
+- Upcoming premieres sort last in both directions while visible.
+- New filter, **Hide "Notify me" videos** (off by default): hides upcoming
+  premieres on YouTube's own cards ("Upcoming" badge / "Notify me" button) and in
+  category grids, via the scraped flag.
+
 ## 2.7.0
 
 - Rename a category: an inline pencil on hover in the sidebar; Enter saves,

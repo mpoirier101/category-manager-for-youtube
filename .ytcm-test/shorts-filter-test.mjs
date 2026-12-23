@@ -95,7 +95,7 @@ const popup = await page.evaluate(`(() => ({
   shortsChecked: (document.getElementById('f-shorts') || {}).checked,
 }))()`);
 console.log('popup:', JSON.stringify(popup));
-check('the popup has a Shorts filter', popup.ids.length === 5 && popup.ids.includes('f-shorts'), popup);
+check('the popup has a Shorts filter', popup.ids.length === 6 && popup.ids.includes('f-shorts'), popup);
 check('Shorts is on by default', popup.shortsChecked === true, popup.shortsChecked);
 
 page.ws.close();

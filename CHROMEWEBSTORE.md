@@ -53,7 +53,7 @@ WHAT IT DOES
   order shown.
 - Channel Videos tab: a Play all button beside Latest / Popular / Oldest plays
   what the tab is showing.
-- Filters, from the toolbar popup: hide videos you have watched more than 10% of,
+- Filters, from the toolbar popup: hide upcoming "Notify me" premieres, hide videos you have watched more than 10% of,
   hide members-only videos, hide Shorts, hide the "Latest" / "Most relevant"
   sections of the Subscriptions feed, and hide live chat - in fullscreen the
   video then fills the screen instead of leaving a gap for the chat.
@@ -138,6 +138,7 @@ moves categories, under the user's own account.
 
 | version | date | note |
 | --- | --- | --- |
+| 2.7.1 | 2026-12-23 | Upcoming premieres: dates parsed and shown, sorted last, optional Hide "Notify me" filter. |
 | 2.7.0 | 2026-12-23 | Rename a category inline; sort the category grid; Play all on a channel Videos tab; editable day window; Changelog link in the popup. |
 | 2.6.8 | 2026-12-19 | Filter hiding moved from inline style to CSS on the data attribute; YouTube inline display untouched. |
 | 2.6.7 | 2026-12-19 | Performance: coalesced passes, cached per-card lookups, skipped unchanged cards. |

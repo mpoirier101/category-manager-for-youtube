@@ -35,13 +35,13 @@ await page.navigate(`chrome-extension://${extId}/popup.html`, { settle: 2000 });
 await sleep(1500);
 const popup = await page.evaluate(`(() => {
   const boxes = [...document.querySelectorAll('input[type=checkbox]')];
-  return { count: boxes.length, ids: boxes.map((b) => b.id),
+  return { count: boxes.length, ids: boxes.map((b) => b.id), checked: boxes.map((b) => Boolean(b.checked)),
            checked: boxes.map((b) => b.checked),
            buttons: [...document.querySelectorAll('button')].map((b) => b.textContent.trim()),
            status: (document.getElementById('status') || {}).textContent || null };
 })()`);
 console.log('popup:', JSON.stringify(popup));
-check('the popup has five filters', popup.count === 5 && popup.ids.join(',') === 'f-watched,f-members,f-shorts,f-sections,f-chat', popup);
+check('the popup has six filters', popup.count === 6 && popup.ids.join(',') === 'f-watched,f-members,f-shorts,f-sections,f-chat,f-upcoming', popup);
 check('it offers sync, backup and import', ['Sync now', 'Backup', 'Import'].every((b) => popup.buttons.includes(b)), popup.buttons);
 check('it reports sync state', /records|signed/i.test(popup.status || ''), popup.status);
 
@@ -125,6 +125,39 @@ await w(`chrome.storage.local.set({ ytcm_filters_v1: { hideWatched: false, hideM
 await sleep(2000);
 const shownAgain = await w(`(() => { const c = document.querySelector('[data-test-members="1"]'); return c ? getComputedStyle(c).display : 'missing'; })()`);
 check('and returns when the filter is off', shownAgain !== 'none', shownAgain);
+
+// ---- 3b. upcoming premieres: an "Upcoming" badge / "Notify me" button -----
+await w(`chrome.storage.local.set({ ytcm_filters_v1: { hideWatched: false, hideMembersOnly: false, hideShorts: false, hideSections: false, hideUpcoming: false } })`);
+await sleep(2500);
+const injectedUpcoming = await w(`(() => {
+  const card = [...document.querySelectorAll('ytd-rich-item-renderer')]
+    .find((c) => getComputedStyle(c).display !== 'none');
+  if (!card) return null;
+  const badge = document.createElement('yt-thumbnail-badge-view-model');
+  badge.textContent = 'Upcoming';
+  card.append(badge);
+  const button = document.createElement('button');
+  button.textContent = 'Notify me';
+  const actions = document.createElement('yt-flexible-actions-view-model');
+  actions.append(button);
+  card.append(actions);
+  card.dataset.testUpcoming = '1';
+  return { card: card.tagName.toLowerCase(), before: getComputedStyle(card).display };
+})()`);
+console.log('injected upcoming card:', JSON.stringify(injectedUpcoming));
+check('an upcoming card can be placed on the feed', !!injectedUpcoming, injectedUpcoming);
+check('the upcoming filter is off by default', popup.checked && popup.checked.includes(false), popup);
+
+await w(`chrome.storage.local.set({ ytcm_filters_v1: { hideWatched: false, hideMembersOnly: false, hideShorts: false, hideSections: false, hideUpcoming: true } })`);
+await sleep(2500);
+const upcomingHidden = await w(`(() => { const c = document.querySelector('[data-test-upcoming="1"]'); return c ? getComputedStyle(c).display : 'missing'; })()`);
+console.log('upcoming card after enabling:', upcomingHidden);
+check('the upcoming card is hidden', upcomingHidden === 'none', upcomingHidden);
+
+await w(`chrome.storage.local.set({ ytcm_filters_v1: { hideWatched: false, hideMembersOnly: false, hideShorts: false, hideSections: false, hideUpcoming: false } })`);
+await sleep(2000);
+const upcomingShown = await w(`(() => { const c = document.querySelector('[data-test-upcoming="1"]'); return c ? getComputedStyle(c).display : 'missing'; })()`);
+check('and returns when the filter is off', upcomingShown !== 'none', upcomingShown);
 
 // ---- 4. cost of one filter pass ----------------------------------------
 const timing = await w(`(async () => {

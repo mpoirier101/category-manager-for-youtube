@@ -55,6 +55,7 @@
     hideShorts: true,
     hideSections: false,
     hideLiveChat: true,
+    hideUpcoming: false,
   };
   let filters = { ...FILTER_DEFAULTS };
 
@@ -518,6 +519,22 @@
   }
 
   /**
+   * Upcoming premieres carry an "Upcoming" badge on the thumbnail and a
+   * "Notify me" button. Matched by their exact text so a video merely titled
+   * "Notify me" is not caught.
+   */
+  function isUpcomingCard(card) {
+    const targets = card.querySelectorAll(
+      "yt-thumbnail-badge-view-model, ytd-badge-supported-renderer, badge-shape, yt-flexible-actions-view-model button"
+    );
+    for (const el of targets) {
+      const text = (el.textContent || "").trim();
+      if (/^(upcoming|notify me)$/i.test(text)) return true;
+    }
+    return false;
+  }
+
+  /**
    * Hide cards according to the popup filters: watched past the threshold, and
    * membership-only videos. Restores anything this function hid earlier when its
    * filter is switched off.
@@ -548,6 +565,10 @@
 
     if (!hide && filters.hideMembersOnly) {
       hide = isMembersOnly(card);
+    }
+
+    if (!hide && filters.hideUpcoming) {
+      hide = isUpcomingCard(card);
     }
 
     if (hide) {
@@ -1247,10 +1268,17 @@
     if (filters.hideMembersOnly) {
       videos = videos.filter((video) => !video.membersOnly);
     }
+    if (filters.hideUpcoming) {
+      videos = videos.filter((video) => !video.upcoming);
+    }
     // The sort button acts on this list only - no refetch.
     videos = videos
       .slice()
       .sort((a, b) => {
+        // Scheduled premieres go last whichever direction is chosen.
+        const au = Boolean(a.upcoming);
+        const bu = Boolean(b.upcoming);
+        if (au !== bu) return au ? 1 : -1;
         const av = a.publishedAt || 0;
         const bv = b.publishedAt || 0;
         // Videos whose date could not be scraped stay last in both directions.
@@ -1392,6 +1420,20 @@
     return "hsl(" + hash + ", 45%, 32%)";
   }
 
+  /** "Premieres 25 Dec 2026" - a scheduled date reads better than "in 3 days". */
+  function fmtPremiere(timestamp) {
+    if (!timestamp) return "";
+    try {
+      return new Date(timestamp).toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    } catch (error) {
+      return "";
+    }
+  }
+
   function makeAvatar(video) {
     const name = (video.channel || "?").trim();
     const letter = document.createElement("span");
@@ -1485,9 +1527,14 @@
     channel.addEventListener("click", (event) => event.stopPropagation());
 
     const facts = [];
-    const views = YTCM.fmtViews(video.views);
-    if (views) facts.push(views);
-    if (video.publishedAt) facts.push(YTCM.fmtRelative(video.publishedAt));
+    if (video.upcoming) {
+      const when = fmtPremiere(video.publishedAt);
+      facts.push(when ? "Premieres " + when : "Premieres");
+    } else {
+      const views = YTCM.fmtViews(video.views);
+      if (views) facts.push(views);
+      if (video.publishedAt) facts.push(YTCM.fmtRelative(video.publishedAt));
+    }
     if (video.isShort) facts.push("Short");
 
     const sub = document.createElement("span");

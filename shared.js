@@ -687,6 +687,42 @@ var YTCM = (function () {
     return ms ? Date.now() - n * ms : 0;
   }
 
+  /**
+   * "Premieres 25/12/2026, 06:00" (or "Premieres 1/1/27, 9:00 AM") -> timestamp.
+   * Day-first by default; swapped when the first field cannot be a month.
+   * Premieres carry no "ago" wording and no timestamp in the page data, so the
+   * display string is the only source.
+   */
+  function parsePremiereDate(text) {
+    const match = String(text || "").match(
+      /(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:,\s*(\d{1,2}):(\d{2})(?:\s*([AP]M))?)?/i
+    );
+    if (!match) return 0;
+    const first = Number(match[1]);
+    const second = Number(match[2]);
+    let year = Number(match[3]);
+    if (year < 100) year += 2000;
+    let day;
+    let month;
+    if (first > 12) {
+      day = first;
+      month = second;
+    } else if (second > 12) {
+      month = first;
+      day = second;
+    } else {
+      day = first;
+      month = second;
+    }
+    let hour = Number(match[4] || 0);
+    const minute = Number(match[5] || 0);
+    const ampm = (match[6] || "").toUpperCase();
+    if (ampm === "PM" && hour < 12) hour += 12;
+    if (ampm === "AM" && hour === 12) hour = 0;
+    const ms = new Date(year, month - 1, day, hour, minute).getTime();
+    return Number.isFinite(ms) ? ms : 0;
+  }
+
   /** Pull the videos out of a channel page's ytInitialData. */
   function parseChannelPage(html, channel, channelId) {
     const match = html.match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/);
@@ -823,6 +859,11 @@ var YTCM = (function () {
         const datePart = parts.find((part) =>
           /ago/i.test(labelOf(part) + " " + textOf(part))
         );
+        const premierePart = datePart
+          ? null
+          : parts.find((part) =>
+              /premiere/i.test(labelOf(part) + " " + textOf(part))
+            );
 
         const viewsText = viewPart
           ? labelOf(viewPart) || textOf(viewPart)
@@ -830,6 +871,10 @@ var YTCM = (function () {
         const dateText = datePart
           ? labelOf(datePart) || textOf(datePart)
           : "";
+        const upcoming = Boolean(premierePart);
+        const publishedAt = upcoming
+          ? parsePremiereDate(labelOf(premierePart) || textOf(premierePart))
+          : parseRelativeDate(dateText);
 
         return {
           id,
@@ -837,7 +882,8 @@ var YTCM = (function () {
           channel: channel.name || "Unknown channel",
           channelId,
           channelAvatar: channel.avatar || null,
-          publishedAt: parseRelativeDate(dateText),
+          publishedAt,
+          upcoming,
           views: parseViewCount(viewsText),
           duration,
           watchedPct,
@@ -1137,6 +1183,8 @@ var YTCM = (function () {
     resolveChannelId,
     collectCategoryVideos,
     fetchChannelFeed,
+    parseChannelPage,
+    parsePremiereDate,
     ensureChannelAvatar,
     getQueue,
     setQueue,

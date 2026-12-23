@@ -20,6 +20,7 @@ const PREFIX = "ytcm1:";
     hideShorts: true,
     hideSections: false,
     hideLiveChat: true,
+    hideUpcoming: false,
   };
 
 const dot = document.getElementById("dot");
@@ -30,6 +31,7 @@ const status = document.getElementById("status");
     hideShorts: document.getElementById("f-shorts"),
     hideSections: document.getElementById("f-sections"),
     hideLiveChat: document.getElementById("f-chat"),
+    hideUpcoming: document.getElementById("f-upcoming"),
   };
 
 function say(text) {

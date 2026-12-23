@@ -64,6 +64,10 @@ popup (**Days of uploads**, 1-365). If nothing in a category was published in
 that window, the view says so and Play all is disabled - it queues the same
 list you are looking at.
 
+**Premieres:** a scheduled premiere shows **Premieres 25 Dec 2026** instead of a
+view count and age; its date is read from YouTube's "Premieres DD/MM/YYYY, HH:MM"
+text. They sort last in both directions while the filter is off.
+
 **Sort:** the category header has a sort button between **Play all** and
 **Refresh**. It sorts the current list between newest first (?) and oldest
 first (?) without refetching; **Play all** queues that same order.
@@ -86,7 +90,7 @@ order the selected chip puts them - what you see is what plays.
 
 ### Filters (toolbar popup)
 
-Clicking the extension icon opens a small popup with five feed filters. They
+Clicking the extension icon opens a small popup with six feed filters. They
 apply everywhere YouTube renders video cards - the Subscriptions feed, Home,
 channel pages, search results - and to the category grids:
 
@@ -99,6 +103,9 @@ channel pages, search results - and to the category grids:
 - **Hide live chat** - on a live stream, hides the chat panel; in fullscreen the
   column it used is collapsed so the video fills the screen instead of leaving a
   black gap on the right. On by default.
+- **Hide "Notify me" videos** - hides scheduled premieres, both on YouTube's own
+  cards (the "Upcoming" badge / "Notify me" button) and in category grids. Off by
+  default.
 - **Hide "Latest" / "Most relevant"** - removes those section headers from the
   Subscriptions feed entirely.
 

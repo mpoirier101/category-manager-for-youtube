@@ -25,6 +25,7 @@ const SUITES = [
   ["rename-test.mjs", "a category can be renamed inline"],
   ["days-test.mjs", "the popup day window drives the category view"],
   ["channel-playall-test.mjs", "the channel Videos tab plays what is shown"],
+  ["upcoming-test.mjs", "premieres parse their date and are flagged upcoming"],
   ["queue-test.mjs", "a finished video advances the queue in place"],
   ["stop-test.mjs", "Stop clears the queue and returns to Subscriptions"],
   ["narrow-test.mjs", "the sidebar stays in the guide and the panel on screen"],
