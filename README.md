@@ -1,5 +1,7 @@
 # Category Manager for YouTube
 
+[![Available on the Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-blue?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/category-manager-for-youtube/mpaoaicfpiebinjlekkmoanngpkioofa)
+
 A Manifest V3 Chrome extension that groups YouTube channels into categories,
 lists their recent uploads, and plays a whole category as a queue inside
 YouTube's own watch page - plus filters for watched videos, members-only videos,
@@ -12,8 +14,8 @@ Not affiliated with, endorsed by, or sponsored by YouTube or Google.
 **Desktop Chrome only** - this is a browser extension. It does not work in the
 YouTube mobile app, and mobile Chrome cannot install extensions at all.
 
-**From the Chrome Web Store** (unlisted while it is being tested): open the
-listing link and click *Add to Chrome*.
+**From the Chrome Web Store:** [install the extension](https://chromewebstore.google.com/detail/category-manager-for-youtube/mpaoaicfpiebinjlekkmoanngpkioofa) and click
+*Add to Chrome*.
 
 **From source:**
 
